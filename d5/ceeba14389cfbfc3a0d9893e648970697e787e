@@ -1,0 +1,19 @@
+README.md
+  s_96fbc259696c1a::t_be5a27c91b3382 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d5ceeba14389cfbfc3a0d9893e648970697e787e",
+  "prompts": {},
+  "sessions": {
+    "s_96fbc259696c1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27762-84db-7d53-84c1-6b854b619850",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "hhhynnn <hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
