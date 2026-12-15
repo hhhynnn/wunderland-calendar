@@ -1,0 +1,19 @@
+.github/workflows/release.yml
+  s_96fbc259696c1a::t_6c39d949a6def1 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "15d2e998b0a0f2535fb978db36d89db69f9ca418",
+  "prompts": {},
+  "sessions": {
+    "s_96fbc259696c1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27762-84db-7d53-84c1-6b854b619850",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hhhynnn <hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
