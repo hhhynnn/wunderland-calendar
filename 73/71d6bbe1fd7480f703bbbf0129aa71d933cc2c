@@ -1,0 +1,28 @@
+manifest.json
+  s_96fbc259696c1a::t_2f65624d7681c9 4
+CHANGELOG.md
+  s_96fbc259696c1a::t_2f65624d7681c9 3-6
+README.md
+  s_96fbc259696c1a::t_2f65624d7681c9 29,33,35
+scripts/build.mjs
+  s_96fbc259696c1a::t_2f65624d7681c9 9,49,53,56-59,62-66
+  s_96fbc259696c1a::t_15ad2b2d9c40dd 60-61
+patches/remove-sync.patch
+  s_96fbc259696c1a::t_cde1508c52b8cf 1-1250
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7371d6bbe1fd7480f703bbbf0129aa71d933cc2c",
+  "prompts": {},
+  "sessions": {
+    "s_96fbc259696c1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27762-84db-7d53-84c1-6b854b619850",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hhhynnn <hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
