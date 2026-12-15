@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Keeps the month view scrollable when task rows grow and wraps the overflow label in narrow calendar cells.
+
 ## 1.0.0
 
 - Opens day, week, month, and year calendars alongside a filterable task list.

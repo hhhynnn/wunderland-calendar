@@ -1130,7 +1130,7 @@
  .gc-tag-selector__search-input {
    width: 100%;
    padding: 6px 10px;
-@@ -5389,8 +4401,2105 @@ button.gc-context-menu__item--disabled {
+@@ -5389,8 +4401,2117 @@ button.gc-context-menu__item--disabled {
  .gc-edit-task-modal__buttons button.mod-cta:hover {
    background: var(--interactive-accent-hover);
  }
@@ -2241,6 +2241,11 @@
 +  padding: 9px 16px 12px;
 +}
 +
++.gc-view.gc-view--month {
++  grid-template-rows: auto repeat(6, minmax(min-content, 1fr));
++  overflow-y: auto;
++}
++
 +.gc-view--month {
 +  --gc-month-overdue: #b64754;
 +  --gc-month-due-soon: #98691e;
@@ -2260,6 +2265,13 @@
 +  box-sizing: border-box;
 +  container: gc-month-cell / inline-size;
 +  padding-inline: 3px;
++}
++
++.gc-month-view__task-more {
++  box-sizing: border-box;
++  max-inline-size: 100%;
++  padding-inline: min(8px, 8cqi);
++  overflow-wrap: anywhere;
 +}
 +
 +.gc-view--month .gc-task-card.gc-task-card--month {
