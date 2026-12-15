@@ -1,0 +1,39 @@
+manifest.json
+  s_96fbc259696c1a::t_f8af71fcc8d6db 2-8
+  s_96fbc259696c1a::t_b571eed3a61cb1 1
+  s_96fbc259696c1a::t_1d1b1811a9b38c 9-10
+CHANGELOG.md
+  s_96fbc259696c1a::t_a19d766037a3fb 1-7
+patches/calendar.patch
+  s_96fbc259696c1a::t_29c9061b36cfab 1-14291
+README.md
+  s_96fbc259696c1a::t_a19d766037a3fb 13-32
+  s_96fbc259696c1a::t_fb8e3a5e0819e9 10-12
+  s_96fbc259696c1a::t_719a934afe347a 33-35
+package.json
+  s_96fbc259696c1a::t_f8af71fcc8d6db 1-16
+scripts/build.mjs
+  s_96fbc259696c1a::t_f8af71fcc8d6db 1-64
+patches/styles.patch
+  s_96fbc259696c1a::t_29c9061b36cfab 1-3240
+LICENSE
+  s_96fbc259696c1a::t_88775f182635d0 1-21
+package-lock.json
+  s_96fbc259696c1a::t_166b7daa0d9f48 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a028ef7e04a324e7733677186700d0533f81fb5c",
+  "prompts": {},
+  "sessions": {
+    "s_96fbc259696c1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27762-84db-7d53-84c1-6b854b619850",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hhhynnn <hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
