@@ -36,8 +36,6 @@ The three installable files are generated in `dist/`. The `upstream/` folder con
 
 The calendar and task list work offline with Markdown files in your vault. Tasks previously imported by synchronization can still be edited in their Markdown notes.
 
-## Credits and license
+## Upstream credits
 
-Wunderland Calendar is derived from Gantt Calendar 1.6.2. Sugar (`sustcsugar`) is the original author and a contributor through the upstream project. [Gantt Calendar source](https://github.com/sustcsugar/obsidian-gantt-calendar/tree/1.6.2)
-
-The plugin is distributed under the MIT License. [License and original copyright notice](./LICENSE)
+Wunderland Calendar is a personal customization of [Gantt Calendar 1.6.2](https://github.com/sustcsugar/obsidian-gantt-calendar/tree/1.6.2) by Sugar (`sustcsugar`). The [original copyright and license notice](./upstream/LICENSE) applies to the upstream code.
