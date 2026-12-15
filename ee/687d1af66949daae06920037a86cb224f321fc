@@ -1,0 +1,518 @@
+.gitignore
+  s_96fbc259696c1a::t_f8af71fcc8d6db 1-7
+.gitattributes
+  s_96fbc259696c1a::t_a19d766037a3fb 2
+  s_96fbc259696c1a::t_f8af71fcc8d6db 1,3
+upstream/.npmrc
+  s_96fbc259696c1a::t_c21f15d2f7cfb0 1
+upstream/LICENSE
+  s_96fbc259696c1a::t_3f65b7e16667d7 1-21
+upstream/jest.config.js
+  s_96fbc259696c1a::t_28bd9d97975bfe 1-12
+upstream/main.ts
+  s_96fbc259696c1a::t_1362bccd4a876e 1-283
+upstream/package-lock.json
+  s_96fbc259696c1a::t_1955b2b846f958 1-10322
+upstream/package.json
+  s_96fbc259696c1a::t_f6f1f7f609fc29 1-49
+upstream/src/GCMainView.ts
+  s_96fbc259696c1a::t_878a9291f5a7bb 1-125
+upstream/src/GCSidebarView.ts
+  s_96fbc259696c1a::t_cfe2ce63454e76 1-100
+upstream/src/TaskStore.ts
+  s_96fbc259696c1a::t_91b7e6588fcd57 1-420
+upstream/src/calendar/calendarGenerator.ts
+  s_96fbc259696c1a::t_3e30ac339bac72 1-119
+upstream/src/commands/commandsIndex.ts
+  s_96fbc259696c1a::t_0a97898dac8543 1-19
+upstream/src/commands/common.ts
+  s_96fbc259696c1a::t_13919b10179071 1-49
+upstream/src/commands/conditional.ts
+  s_96fbc259696c1a::t_801f8c7655edce 1-10
+upstream/src/commands/feishuCommands.ts
+  s_96fbc259696c1a::t_3f1b844e8eac64 1-192
+upstream/src/components/TaskCard/TaskCardConfig.ts
+  s_96fbc259696c1a::t_7802475574f659 1-143
+upstream/src/components/TaskCard/index.ts
+  s_96fbc259696c1a::t_065d00fcf556c8 1-16
+upstream/src/components/TaskCard/presets/DayView.config.ts
+  s_96fbc259696c1a::t_cf6d6f710d6ad8 1-31
+upstream/src/components/TaskCard/presets/MonthView.config.ts
+  s_96fbc259696c1a::t_3b4551d3c2ba9e 1-33
+upstream/src/components/TaskCard/presets/SidebarView.config.ts
+  s_96fbc259696c1a::t_5d4fd00263fff1 1-35
+upstream/src/components/TaskCard/presets/TaskView.config.ts
+  s_96fbc259696c1a::t_f3ea87c214978f 1-40
+upstream/src/components/TaskCard/presets/WeekView.config.ts
+  s_96fbc259696c1a::t_091cfb892a8e07 1-31
+upstream/src/components/tagPill/TagPill.ts
+  s_96fbc259696c1a::t_01f0f948cf13e2 1-188
+upstream/src/components/tagPill/index.ts
+  s_96fbc259696c1a::t_96935e76b47d69 1-8
+upstream/src/components/tagPill/types.ts
+  s_96fbc259696c1a::t_0f005579adc849 1-36
+upstream/src/components/tooltip/tooltipCoordinator.ts
+  s_96fbc259696c1a::t_c999740fad03db 1-26
+upstream/src/components/tooltip/tooltipPosition.ts
+  s_96fbc259696c1a::t_dbd15a60b98047 1-77
+upstream/src/components/tooltip/tooltipSections.ts
+  s_96fbc259696c1a::t_21ee3cfe5b768a 1-82
+upstream/src/contextMenu/commands/cancelTask.ts
+  s_96fbc259696c1a::t_de50e3a79e260e 1-50
+upstream/src/contextMenu/commands/createNoteFromTask.ts
+  s_96fbc259696c1a::t_15e81e9322f5a8 1-326
+upstream/src/contextMenu/commands/createNoteFromTaskAlias.ts
+  s_96fbc259696c1a::t_23584d7d1aa86e 1-103
+upstream/src/contextMenu/commands/deleteTask.ts
+  s_96fbc259696c1a::t_416428650ddc17 1-50
+upstream/src/contextMenu/commands/postponeTask.ts
+  s_96fbc259696c1a::t_072c0a49094069 1-56
+upstream/src/contextMenu/commands/restoreTask.ts
+  s_96fbc259696c1a::t_7e5f089c5711ae 1-48
+upstream/src/contextMenu/commands/setPriority.ts
+  s_96fbc259696c1a::t_dac0cf38eef629 1-35
+upstream/src/contextMenu/commands/setTaskStatus.ts
+  s_96fbc259696c1a::t_73aee12c2c6f0b 1-36
+upstream/src/data-layer/EventBus.ts
+  s_96fbc259696c1a::t_2f0dddfbe1709a 1-96
+upstream/src/data-layer/IDataSource.ts
+  s_96fbc259696c1a::t_192272f331371b 1-111
+upstream/src/data-layer/MarkdownDataSource.ts
+  s_96fbc259696c1a::t_d2086d6153294f 1-883
+upstream/src/data-layer/TaskRepository.ts
+  s_96fbc259696c1a::t_4ecdc32d9794af 1-264
+upstream/src/data-layer/__tests__/EventBus.test.ts
+  s_96fbc259696c1a::t_a5cbb639486bf3 1-156
+upstream/src/data-layer/__tests__/TaskRepository.test.ts
+  s_96fbc259696c1a::t_81e9dd403d945a 1-150
+upstream/src/data-layer/feishu-sync/FeishuTaskSync.ts
+  s_96fbc259696c1a::t_6f117946c04998 1-1106
+upstream/src/data-layer/feishu-sync/syncState.ts
+  s_96fbc259696c1a::t_38534e4fa45900 1-120
+upstream/src/data-layer/feishu-sync/taskMapper.ts
+  s_96fbc259696c1a::t_b4aa9dba3f2993 1-220
+upstream/src/data-layer/sources/api/APIDataSource.ts
+  s_96fbc259696c1a::t_aecb23cf8fea8f 1-447
+upstream/src/data-layer/sources/api/providers/FeishuProvider.ts
+  s_96fbc259696c1a::t_cf4e3185ec8068 1-693
+upstream/src/data-layer/sources/api/providers/MicrosoftTodoProvider.ts
+  s_96fbc259696c1a::t_87ea8291f11413 1-347
+upstream/src/data-layer/sources/api/providers/feishu/FeishuConstants.ts
+  s_96fbc259696c1a::t_f76d4ad28bfffd 1-44
+upstream/src/data-layer/sources/api/providers/feishu/FeishuHttpClient.ts
+  s_96fbc259696c1a::t_6728a6ca5cb023 1-166
+upstream/src/data-layer/sources/api/providers/feishu/FeishuOAuth.ts
+  s_96fbc259696c1a::t_1cfd8fae207552 1-287
+upstream/src/data-layer/sources/api/providers/feishu/FeishuTaskApi.ts
+  s_96fbc259696c1a::t_6730221399ae00 1-232
+upstream/src/data-layer/sources/api/providers/feishu/FeishuTypes.ts
+  s_96fbc259696c1a::t_3bc8a8683acdb6 1-341
+upstream/src/data-layer/sources/api/providers/feishu/FeishuUserApi.ts
+  s_96fbc259696c1a::t_c0154bd824ab29 1-58
+upstream/src/data-layer/sources/caldav/CalDAVClient.ts
+  s_96fbc259696c1a::t_af091a81a60484 1-450
+upstream/src/data-layer/sources/caldav/CalDAVDataSource.ts
+  s_96fbc259696c1a::t_ddf62165bc6156 1-396
+upstream/src/data-layer/sources/caldav/providers/AppleCalendarProvider.ts
+  s_96fbc259696c1a::t_1e2831e5a6675a 1-169
+upstream/src/data-layer/sources/caldav/providers/GoogleCalendarProvider.ts
+  s_96fbc259696c1a::t_6296077f3c78e5 1-252
+upstream/src/data-layer/sources/caldav/providers/OutlookProvider.ts
+  s_96fbc259696c1a::t_10bca5830b8753 1-251
+upstream/src/data-layer/sources/caldav/transformers/ICSTaskTransformer.ts
+  s_96fbc259696c1a::t_6d4c6077eb9ef5 1-371
+upstream/src/data-layer/sync/conflictResolver.ts
+  s_96fbc259696c1a::t_fb69afefae1a5d 1-316
+upstream/src/data-layer/sync/syncFactory.ts
+  s_96fbc259696c1a::t_85a110cbd827a8 1-181
+upstream/src/data-layer/sync/syncManager.ts
+  s_96fbc259696c1a::t_b55f7db0fd7574 1-480
+upstream/src/data-layer/sync/syncTypes.ts
+  s_96fbc259696c1a::t_2772d70cd764b9 1-272
+upstream/src/data-layer/sync/taskMatcher.ts
+  s_96fbc259696c1a::t_05e0e8bcf69624 1-272
+upstream/src/data-layer/sync/versionTracker.ts
+  s_96fbc259696c1a::t_0a261e2d61b07f 1-346
+upstream/src/data-layer/types.ts
+  s_96fbc259696c1a::t_35b300baafc5a5 1-156
+upstream/src/dateUtils/dateCompare.ts
+  s_96fbc259696c1a::t_7dc71d73806ccf 1-18
+upstream/src/dateUtils/dateUtilsIndex.ts
+  s_96fbc259696c1a::t_9410505d6f0e41 1-11
+upstream/src/dateUtils/format.ts
+  s_96fbc259696c1a::t_63851c9662ed2a 1-43
+upstream/src/dateUtils/timezone.ts
+  s_96fbc259696c1a::t_b644d481f6e376 1-217
+upstream/src/dateUtils/today.ts
+  s_96fbc259696c1a::t_ec6cd9a3c7c26f 1-10
+upstream/src/dateUtils/week.ts
+  s_96fbc259696c1a::t_44cb9690e20aa1 1-82
+upstream/src/gantt/adapters/taskDataAdapter.ts
+  s_96fbc259696c1a::t_27971cbb344706 1-318
+upstream/src/gantt/handlers/taskUpdateHandler.ts
+  s_96fbc259696c1a::t_82e7c8d1a90a30 1-200
+upstream/src/gantt/index.ts
+  s_96fbc259696c1a::t_7614a8b10f6b44 1-17
+upstream/src/gantt/types.ts
+  s_96fbc259696c1a::t_fba9a6d172f9a6 1-220
+upstream/src/gantt/wrappers/cornerRenderer.ts
+  s_96fbc259696c1a::t_be69110fc712e9 1-64
+upstream/src/gantt/wrappers/dateGeometry.ts
+  s_96fbc259696c1a::t_d145d86ae08894 1-81
+upstream/src/gantt/wrappers/ganttChartAdapter.ts
+  s_96fbc259696c1a::t_7189be8c306a96 1-224
+upstream/src/gantt/wrappers/gridRenderer.ts
+  s_96fbc259696c1a::t_6e32495b16fb91 1-128
+upstream/src/gantt/wrappers/headerRenderer.ts
+  s_96fbc259696c1a::t_9e8cc3a7690471 1-65
+upstream/src/gantt/wrappers/renderContext.ts
+  s_96fbc259696c1a::t_405dcc76f97e81 1-74
+upstream/src/gantt/wrappers/svgGanttRenderer.ts
+  s_96fbc259696c1a::t_f792d0dbab9f53 1-1770
+upstream/src/gantt/wrappers/taskDragController.ts
+  s_96fbc259696c1a::t_2d6229277e917d 1-348
+upstream/src/i18n/i18n.ts
+  s_96fbc259696c1a::t_bce211ad0fcbff 1-79
+upstream/src/i18n/locales/en.json
+  s_96fbc259696c1a::t_8caddcae7b472f 1-1473
+upstream/src/i18n/locales/zh.json
+  s_96fbc259696c1a::t_3cd8aced03dad1 1-1475
+upstream/src/lunar/festival.ts
+  s_96fbc259696c1a::t_8235003950494b 1-44
+upstream/src/lunar/lunar.ts
+  s_96fbc259696c1a::t_ed61744ee69b0f 1-7
+upstream/src/lunar/lunarConvert.ts
+  s_96fbc259696c1a::t_7ce16a98f9e83f 1-83
+upstream/src/lunar/lunarData.ts
+  s_96fbc259696c1a::t_d96e4702f52470 1-37
+upstream/src/lunar/lunarTypes.ts
+  s_96fbc259696c1a::t_937015884e55fc 1-14
+upstream/src/lunar/lunarUtils.ts
+  s_96fbc259696c1a::t_c3a6aa9a7a5ddd 1-30
+upstream/src/lunar/solarTerm.ts
+  s_96fbc259696c1a::t_024f526d8fc838 1-32
+upstream/src/managers/SettingsManager.ts
+  s_96fbc259696c1a::t_c7a43f1babd581 1-192
+upstream/src/managers/SyncManagerBridge.ts
+  s_96fbc259696c1a::t_22a5ccb6b0b9cd 1-157
+upstream/src/managers/ThemeManager.ts
+  s_96fbc259696c1a::t_9ec8dc53d863eb 1-56
+upstream/src/managers/ViewManager.ts
+  s_96fbc259696c1a::t_7779228af5f474 1-96
+upstream/src/settings/SettingTab.ts
+  s_96fbc259696c1a::t_bb735ad727e6d0 1-184
+upstream/src/settings/builders/BaseBuilder.ts
+  s_96fbc259696c1a::t_8074348f29bc9d 1-70
+upstream/src/settings/builders/CalendarSettingsBuilder.ts
+  s_96fbc259696c1a::t_9aaa0c2fc36686 1-119
+upstream/src/settings/builders/CalendarViewSettingsBuilder.ts
+  s_96fbc259696c1a::t_40922599e7d613 1-96
+upstream/src/settings/builders/CardDisplaySettingsBuilder.ts
+  s_96fbc259696c1a::t_8b61594aa4ec04 1-99
+upstream/src/settings/builders/DayViewSettingsBuilder.ts
+  s_96fbc259696c1a::t_62bb28dc117ecd 1-55
+upstream/src/settings/builders/FestivalColorBuilder.ts
+  s_96fbc259696c1a::t_bd666be9dbc17e 1-74
+upstream/src/settings/builders/GanttViewSettingsBuilder.ts
+  s_96fbc259696c1a::t_034dd5eec5538c 1-65
+upstream/src/settings/builders/GeneralSettingsBuilder.ts
+  s_96fbc259696c1a::t_cf448116a8f352 1-142
+upstream/src/settings/builders/MonthViewSettingsBuilder.ts
+  s_96fbc259696c1a::t_0c38539b9f1d1b 1-51
+upstream/src/settings/builders/SyncSettingsBuilder.ts
+  s_96fbc259696c1a::t_41ba812f2d7c40 1-1321
+upstream/src/settings/builders/TaskSettingsBuilder.ts
+  s_96fbc259696c1a::t_da07ce8109af0a 1-145
+upstream/src/settings/builders/TaskStatusSettingsBuilder.ts
+  s_96fbc259696c1a::t_198309d8b0029f 1-87
+upstream/src/settings/builders/YearViewSettingsBuilder.ts
+  s_96fbc259696c1a::t_6ee8ffed292ad4 1-92
+upstream/src/settings/builders/index.ts
+  s_96fbc259696c1a::t_6b098f6d96f622 1-13
+upstream/src/settings/components/FileSuggest.ts
+  s_96fbc259696c1a::t_4a97bc4d415889 1-38
+upstream/src/settings/components/FolderSuggest.ts
+  s_96fbc259696c1a::t_b9a2632e8b8d19 1-41
+upstream/src/settings/components/HeatmapPalettePicker.ts
+  s_96fbc259696c1a::t_db94874136c876 1-66
+upstream/src/settings/components/MacaronColorPicker.ts
+  s_96fbc259696c1a::t_1fc6e86a23846b 1-65
+upstream/src/settings/components/TaskStatusCard.ts
+  s_96fbc259696c1a::t_51c6510639755f 1-210
+upstream/src/settings/components/index.ts
+  s_96fbc259696c1a::t_b90e80fc3363c7 1-5
+upstream/src/settings/constants.ts
+  s_96fbc259696c1a::t_930e9522ea7728 1-210
+upstream/src/settings/index.ts
+  s_96fbc259696c1a::t_fb29e74c0d0c91 1-25
+upstream/src/settings/modals/AddCustomStatusModal.ts
+  s_96fbc259696c1a::t_124f6d1c73a454 1-247
+upstream/src/settings/modals/EditCustomStatusModal.ts
+  s_96fbc259696c1a::t_2b714fbc649ff0 1-248
+upstream/src/settings/modals/index.ts
+  s_96fbc259696c1a::t_18db5fc76b7924 1-2
+upstream/src/settings/types.ts
+  s_96fbc259696c1a::t_f61ce3f990cada 1-218
+upstream/src/settings/utils/color.ts
+  s_96fbc259696c1a::t_30362e19d3b9cb 1-12
+upstream/src/settings/utils/index.ts
+  s_96fbc259696c1a::t_1f1b4a9b408511 1
+upstream/src/styles/base.css
+  s_96fbc259696c1a::t_46c05eff17e439 1-311
+upstream/src/styles/components/date-time-picker.css
+  s_96fbc259696c1a::t_3297741c90a051 1-325
+upstream/src/styles/components/day-canvas.css
+  s_96fbc259696c1a::t_29496d7a467619 1-299
+upstream/src/styles/components/edit-task-modal.css
+  s_96fbc259696c1a::t_1c6c3ed7a893de 1-230
+upstream/src/styles/components/editor.css
+  s_96fbc259696c1a::t_058f221013cd17 1-196
+upstream/src/styles/components/heatmap.css
+  s_96fbc259696c1a::t_ff600f8160fade 1-102
+upstream/src/styles/components/react-base.css
+  s_96fbc259696c1a::t_2d8a4d05d9790a 1-323
+upstream/src/styles/components/sidebar.css
+  s_96fbc259696c1a::t_74ffeda6487cf4 1-329
+upstream/src/styles/components/task-card.css
+  s_96fbc259696c1a::t_a4797a8e2f9a51 1-445
+upstream/src/styles/components/toolbar.css
+  s_96fbc259696c1a::t_be27407b020b0d 1-767
+upstream/src/styles/components/tooltip.css
+  s_96fbc259696c1a::t_a4d8d313e84b4e 1-124
+upstream/src/styles/main.css
+  s_96fbc259696c1a::t_1402a412b3fb94 1-21
+upstream/src/styles/settings.css
+  s_96fbc259696c1a::t_4b636ef92f48f9 1-677
+upstream/src/styles/theme.css
+  s_96fbc259696c1a::t_269324a191f7fc 1-201
+upstream/src/styles/tokens.css
+  s_96fbc259696c1a::t_041391833c47f4 1-165
+upstream/src/styles/utilities.css
+  s_96fbc259696c1a::t_051bc7a8ef50db 1-68
+upstream/src/styles/views/day-view.css
+  s_96fbc259696c1a::t_55b18c187ffee0 1-204
+upstream/src/styles/views/gantt.css
+  s_96fbc259696c1a::t_cc395d517078ce 1-484
+upstream/src/styles/views/month-view.css
+  s_96fbc259696c1a::t_f62a863e9c8baa 1-297
+upstream/src/styles/views/week-view.css
+  s_96fbc259696c1a::t_a83af7aa348fc0 1-523
+upstream/src/styles/views/year-view.css
+  s_96fbc259696c1a::t_23d2458c05decf 1-159
+upstream/src/tasks/recurrenceCalculator.ts
+  s_96fbc259696c1a::t_61b9dfc4e20a90 1-315
+upstream/src/tasks/recurringTaskCompleter.ts
+  s_96fbc259696c1a::t_8d3440c8ab63eb 1-154
+upstream/src/tasks/tags/TagHierarchy.ts
+  s_96fbc259696c1a::t_c92b01ea62343f 1-75
+upstream/src/tasks/tags/TagHierarchyBuilder.ts
+  s_96fbc259696c1a::t_cb77e866b23bf2 1-332
+upstream/src/tasks/taskParser.ts
+  s_96fbc259696c1a::t_c931747284db66 1-296
+upstream/src/tasks/taskParser/index.ts
+  s_96fbc259696c1a::t_9ce2a043008185 1-95
+upstream/src/tasks/taskParser/main.ts
+  s_96fbc259696c1a::t_04bde470e0fe37 1-343
+upstream/src/tasks/taskParser/step1.ts
+  s_96fbc259696c1a::t_9d0b289df9acfd 1-128
+upstream/src/tasks/taskParser/step2.ts
+  s_96fbc259696c1a::t_062e0fe41be85c 1-143
+upstream/src/tasks/taskParser/step3.ts
+  s_96fbc259696c1a::t_658fd11827b797 1-199
+upstream/src/tasks/taskParser/step4.ts
+  s_96fbc259696c1a::t_3a5a4341c75def 1-602
+upstream/src/tasks/taskParser/utils.ts
+  s_96fbc259696c1a::t_b256637c07ee56 1-470
+upstream/src/tasks/taskSerializer.ts
+  s_96fbc259696c1a::t_50fd3b7a71389b 1-279
+upstream/src/tasks/taskSerializerSymbols.ts
+  s_96fbc259696c1a::t_71344983169884 1-335
+upstream/src/tasks/taskSorter.ts
+  s_96fbc259696c1a::t_6ce6315834c429 1-126
+upstream/src/tasks/taskStatus.ts
+  s_96fbc259696c1a::t_1d30c9e9504015 1-483
+upstream/src/tasks/taskUpdater.ts
+  s_96fbc259696c1a::t_57c078440ef886 1-302
+upstream/src/tasks/taskUtils.ts
+  s_96fbc259696c1a::t_08e9dfa4e08461 1-35
+upstream/src/tasks/virtualTaskGenerator.ts
+  s_96fbc259696c1a::t_17a2c99e7f0c90 1-162
+upstream/src/types.ts
+  s_96fbc259696c1a::t_1d9e9c9a592399 1-289
+upstream/src/ui/App.tsx
+  s_96fbc259696c1a::t_8f592b295fbc2e 1-86
+upstream/src/ui/components/ContextMenu.tsx
+  s_96fbc259696c1a::t_2412e6bab261ea 1-224
+upstream/src/ui/components/DateTimePicker.tsx
+  s_96fbc259696c1a::t_e7a43a15e4865d 1-386
+upstream/src/ui/components/DescriptionWithLinks.tsx
+  s_96fbc259696c1a::t_5efc8f1eaebdbb 1-150
+upstream/src/ui/components/DropdownMenu.tsx
+  s_96fbc259696c1a::t_9bcae43f1971dc 1-176
+upstream/src/ui/components/Icon.tsx
+  s_96fbc259696c1a::t_ec76fb3add0532 1-27
+upstream/src/ui/components/Modal.tsx
+  s_96fbc259696c1a::t_e3ca9be747b527 1-96
+upstream/src/ui/components/ModalProvider.tsx
+  s_96fbc259696c1a::t_755291e3b1850a 1-59
+upstream/src/ui/components/TagPillSpan.tsx
+  s_96fbc259696c1a::t_0789a516bfd8f4 1-37
+upstream/src/ui/components/TagTreeFilter.tsx
+  s_96fbc259696c1a::t_591117aacbf636 1-277
+upstream/src/ui/components/TaskCard.tsx
+  s_96fbc259696c1a::t_531c1943b06df8 1-452
+upstream/src/ui/components/Toolbar.tsx
+  s_96fbc259696c1a::t_92cc15a929c1b4 1-543
+upstream/src/ui/components/TooltipProvider.tsx
+  s_96fbc259696c1a::t_3e167cf7837d29 1-195
+upstream/src/ui/modals/ConfirmDialog.tsx
+  s_96fbc259696c1a::t_41bc6482daf882 1-79
+upstream/src/ui/modals/RepeatSection.tsx
+  s_96fbc259696c1a::t_6607a7aaa9401c 1-356
+upstream/src/ui/modals/SyncResultDialog.tsx
+  s_96fbc259696c1a::t_71a5bc19139dbf 1-115
+upstream/src/ui/modals/TagSelector.tsx
+  s_96fbc259696c1a::t_91093d87a828ec 1-183
+upstream/src/ui/modals/TaskFormModal.tsx
+  s_96fbc259696c1a::t_d6914677512538 1-517
+upstream/src/ui/modals/modalHost.ts
+  s_96fbc259696c1a::t_360fe239f65766 1-70
+upstream/src/ui/motion.ts
+  s_96fbc259696c1a::t_76a6ce967ca32d 1-51
+upstream/src/ui/pluginContext.tsx
+  s_96fbc259696c1a::t_42369620c30824 1-19
+upstream/src/ui/reactBridge.ts
+  s_96fbc259696c1a::t_add53a738ad93b 1-24
+upstream/src/ui/sidebar/DailyTimelinePanel.tsx
+  s_96fbc259696c1a::t_58d480a18d5f5d 1-205
+upstream/src/ui/sidebar/SidebarApp.tsx
+  s_96fbc259696c1a::t_c97a744d911443 1-56
+upstream/src/ui/sidebar/TaskListPanel.tsx
+  s_96fbc259696c1a::t_ce2541130f3b83 1-352
+upstream/src/ui/store/__tests__/calendarStore.test.ts
+  s_96fbc259696c1a::t_9399aa4ee2bc29 1-124
+upstream/src/ui/store/calendarStore.ts
+  s_96fbc259696c1a::t_18229883dbce93 1-195
+upstream/src/ui/utils/__tests__/monthWheel.test.ts
+  s_96fbc259696c1a::t_b3d38484841c7d 1-107
+upstream/src/ui/utils/monthWheel.ts
+  s_96fbc259696c1a::t_4d152419526aad 1-76
+upstream/src/ui/utils/platform.ts
+  s_96fbc259696c1a::t_78b236fdc6f027 1-43
+upstream/src/ui/utils/taskFilters.ts
+  s_96fbc259696c1a::t_2688c0313b63f3 1-35
+upstream/src/ui/utils/taskKey.ts
+  s_96fbc259696c1a::t_ab682501d78592 1-19
+upstream/src/ui/utils/useDragAndDrop.ts
+  s_96fbc259696c1a::t_a78c1b3d418815 1-118
+upstream/src/ui/utils/useResizeDivider.ts
+  s_96fbc259696c1a::t_0832365cd7b954 1-56
+upstream/src/ui/views/DayView.tsx
+  s_96fbc259696c1a::t_9b87e3550e849b 1-287
+upstream/src/ui/views/GanttView.tsx
+  s_96fbc259696c1a::t_76c819c1743bf5 1-265
+upstream/src/ui/views/MonthView.tsx
+  s_96fbc259696c1a::t_8d019994b257ab 1-379
+upstream/src/ui/views/TaskView.tsx
+  s_96fbc259696c1a::t_f2e9a45d18166e 1-163
+upstream/src/ui/views/WeekView.tsx
+  s_96fbc259696c1a::t_6d0d681d0e9b90 1-142
+upstream/src/ui/views/YearView.tsx
+  s_96fbc259696c1a::t_2761040e7c061d 1-160
+upstream/src/ui/views/week/DayTimelineCanvas.tsx
+  s_96fbc259696c1a::t_d869f433716b27 1-551
+upstream/src/ui/views/week/WeekTimelineGrid.tsx
+  s_96fbc259696c1a::t_e647e9ba85a1ed 1-917
+upstream/src/ui/views/week/__tests__/timelineModel.test.ts
+  s_96fbc259696c1a::t_3980f5a90c091f 1-494
+upstream/src/ui/views/week/timelineModel.ts
+  s_96fbc259696c1a::t_d1259e1d0b3513 1-844
+upstream/src/ui/views/week/useBlockResize.ts
+  s_96fbc259696c1a::t_6210354edf2040 1-179
+upstream/src/ui/views/week/useCanvasTouchDrag.ts
+  s_96fbc259696c1a::t_c02349733be232 1-151
+upstream/src/utils/RegularExpressions.ts
+  s_96fbc259696c1a::t_e70267be6144b9 1-667
+upstream/src/utils/bem.ts
+  s_96fbc259696c1a::t_565e56451e79d6 1-1214
+upstream/src/utils/currentTimeLine.ts
+  s_96fbc259696c1a::t_b99ec4c562da02 1-34
+upstream/src/utils/dailyNoteHelper.ts
+  s_96fbc259696c1a::t_3d20dbb0a56df6 1-457
+upstream/src/utils/dailyNoteSettingsBridge.ts
+  s_96fbc259696c1a::t_9b3fb2991d3a55 1-154
+upstream/src/utils/fileOpener.ts
+  s_96fbc259696c1a::t_28f5abe3d05fa8 1-55
+upstream/src/utils/legacyViewFilters.ts
+  s_96fbc259696c1a::t_799434dc8f399e 1-30
+upstream/src/utils/linkRenderer.ts
+  s_96fbc259696c1a::t_8ae89e74137c7d 1-132
+upstream/src/utils/logger.ts
+  s_96fbc259696c1a::t_5f056d1493a04c 1-71
+upstream/src/utils/repeatRules.ts
+  s_96fbc259696c1a::t_aa44a3e9ea9697 1-219
+upstream/src/utils/taskFilter.ts
+  s_96fbc259696c1a::t_48c2b5ecafe9dd 1-72
+upstream/src/utils/tooltipManager.ts
+  s_96fbc259696c1a::t_c3d62afbfba397 1-263
+upstream/src/views/EmbeddedNoteEditor.ts
+  s_96fbc259696c1a::t_fe57f656dac2db 1-315
+upstream/tests/__mocks__/obsidian.ts
+  s_96fbc259696c1a::t_23ecf2fe6f45d2 1-9
+upstream/tests/bench/timelineModel.bench.ts
+  s_96fbc259696c1a::t_003ef4f0267d1c 1-121
+upstream/tests/dateUtils.test.ts
+  s_96fbc259696c1a::t_cd9fc92ac4d3e3 1-120
+upstream/tests/eventStorm.test.ts
+  s_96fbc259696c1a::t_87a01879eb8be4 1-152
+upstream/tests/lineDrift.test.ts
+  s_96fbc259696c1a::t_a9ff3b7d4ac2f6 1-113
+upstream/tests/recurrenceCalculator.test.ts
+  s_96fbc259696c1a::t_2f82aa335ded0b 1-269
+upstream/tests/serializer-roundtrip.test.ts
+  s_96fbc259696c1a::t_9227611b97442a 1-125
+upstream/tests/step1.test.ts
+  s_96fbc259696c1a::t_cd5df5f46521ec 1-154
+upstream/tests/step2.test.ts
+  s_96fbc259696c1a::t_533150ec7f38d6 1-95
+upstream/tests/step3.test.ts
+  s_96fbc259696c1a::t_63e5c5df4007a4 1-129
+upstream/tests/step4.test.ts
+  s_96fbc259696c1a::t_bd70c0a0ce8aea 1-337
+upstream/tests/taskDataAdapter.test.ts
+  s_96fbc259696c1a::t_1aac9dd9f59a8a 1-136
+upstream/tests/taskMapper.test.ts
+  s_96fbc259696c1a::t_c54c4598e967be 1-213
+upstream/tests/taskSorter.test.ts
+  s_96fbc259696c1a::t_72bd89f46a101b 1-152
+upstream/tests/taskStatus.test.ts
+  s_96fbc259696c1a::t_b0b12f4532bb16 1-244
+upstream/tests/taskUpdater.test.ts
+  s_96fbc259696c1a::t_d191dfb375b59b 1-154
+upstream/tests/test-cases.md
+  s_96fbc259696c1a::t_2ffccf1cd746c8 1-636
+upstream/tests/viewFiltersPersistence.test.ts
+  s_96fbc259696c1a::t_ec51d2d9d1873a 1-92
+upstream/tests/whenReady.test.ts
+  s_96fbc259696c1a::t_e65d40497f9c58 1-94
+upstream/tsconfig.json
+  s_96fbc259696c1a::t_74b90fdae1fc33 1-33
+upstream/tsconfig.test.json
+  s_96fbc259696c1a::t_f5e10c5e22a856 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee687d1af66949daae06920037a86cb224f321fc",
+  "prompts": {},
+  "sessions": {
+    "s_96fbc259696c1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27762-84db-7d53-84c1-6b854b619850",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hhhynnn <hhhynnn@users.noreply.github.com>"
+    }
+  }
+}
