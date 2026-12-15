@@ -1,0 +1,523 @@
+/* ==================== Week View Components ==================== */
+/* （月视图样式已迁至 views/month-view.css，年视图计数已迁至 views/year-view.css，
+    任务悬浮卡片已迁至 components/tooltip.css；
+    平铺列 tasks-column 已随双模式移除，剩余时间线样式在下方） */
+
+.gc-week-view__header-cell {
+	padding: 12px 20%;
+	text-align: center;
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 2px solid var(--background-modifier-border);
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	background-color: var(--background-primary);
+	position: sticky;
+	top: 0;
+	z-index: 4;
+}
+
+.gc-week-view__header-cell:last-child {
+	border-right: none;
+}
+
+.gc-week-view__day-name {
+	flex: 1;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--text-normal);
+	text-align: left;
+}
+
+.gc-week-view__day-number {
+	flex: 1;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--text-normal);
+	text-align: center;
+}
+
+.gc-week-view__lunar-text {
+	flex: 1;
+	font-size: 16px;
+	font-weight: 500;
+	color: var(--text-normal);
+	text-align: right;
+}
+
+/* ==================== Week View Timeline（连续时间画布） ==================== */
+/* 常驻时间线模式：header + 全天行 + 7 个日列（24h 连续画布）在同一 grid 中 */
+/* 1 小时高度由 --gc-tl-hour-h 驱动（组件内联注入，单一来源 HOUR_PX） */
+.gc-week-view__tasks-grid {
+	display: grid;
+	grid-template-columns: 48px repeat(7, 1fr);
+	grid-template-rows: 52px auto auto;
+	align-content: start;
+	overflow-y: auto;
+	overflow-x: hidden;
+	flex: 1 1 auto;
+	min-height: 0;
+	position: relative;
+}
+
+/* Header 占位格（第 1 列第 1 行） */
+.gc-week-view__header-spacer {
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 2px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+
+/* header cell（sticky） */
+.gc-week-view__tasks-grid .gc-week-view__header-cell {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	background-color: var(--background-primary);
+}
+
+/* 时间沟槽：24 个整点标签（第 1 列第 3 行） */
+.gc-week-view__time-gutter-slot {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	border-right: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	min-width: 0;
+}
+
+.gc-week-view__time-gutter-label {
+	height: var(--gc-tl-hour-h);
+	width: 100%;
+	padding: 2px 6px 0 0;
+	text-align: right;
+	box-sizing: border-box;
+	font-size: 11px;
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* 全天行 gutter（第 1 列第 2 行） */
+.gc-week-view__allday-gutter {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 4px 6px 0 0;
+	font-size: 11px;
+	color: var(--text-muted);
+	border-right: 1px solid var(--background-modifier-border);
+	border-bottom: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary-alt);
+}
+
+/* 全天行（第 2-8 列第 2 行）：背景日格 + 绝对定位横跨条 */
+.gc-week-view__allday-row {
+	position: relative;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary-alt);
+	min-width: 0;
+	overflow: hidden;
+}
+
+.gc-week-view__allday-cell {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-right: 1px solid var(--background-modifier-border);
+	transition: background-color var(--gc-dur-fast) var(--gc-ease-out);
+}
+
+.gc-week-view__allday-cell--today {
+	background-color: var(--background-modifier-hover);
+}
+
+.gc-week-view__allday-cell--drag-over {
+	background-color: var(--background-modifier-hover);
+}
+
+/* 全天横跨条：left/width/top 由组件按 dayIndex/lane 内联定位 */
+.gc-week-view__allday-bar {
+	position: absolute;
+	height: var(--gc-tl-card-h);
+	z-index: 1;
+	min-width: 0;
+}
+
+.gc-week-view__allday-bar .gc-task-card--timeline {
+	height: 100%;
+}
+
+/* 长区间任务（≥24h）的起止时刻标注，如 "22:00 → 03:00" */
+.gc-week-view__allday-bar-time {
+	position: absolute;
+	top: 2px;
+	right: 4px;
+	z-index: 2;
+	font-size: 10px;
+	line-height: 1.3;
+	padding: 0 3px;
+	border-radius: 3px;
+	background-color: color-mix(in srgb, var(--background-primary) 80%, transparent);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.gc-week-view__allday-bar--stacked {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 延续指示箭头（跨日/跨周延续的横跨条） */
+.gc-week-view__allday-bar--continues-before::before,
+.gc-week-view__allday-bar--continues-after::after {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: 10px;
+	line-height: 1;
+	color: var(--text-muted);
+	background-color: var(--background-primary);
+	border-radius: 3px;
+	padding: 1px 1px;
+	z-index: 2;
+}
+
+.gc-week-view__allday-bar--continues-before::before {
+	content: '‹';
+	left: 0;
+}
+
+.gc-week-view__allday-bar--continues-after::after {
+	content: '›';
+	right: 0;
+}
+
+/* 日列（连续画布）：整点实线 + 半点浅线网格，块按分钟绝对定位 */
+.gc-week-view__day-col {
+	position: relative;
+	border-right: 1px solid var(--background-modifier-border);
+	background-image:
+		repeating-linear-gradient(
+			to bottom,
+			var(--background-modifier-border) 0,
+			var(--background-modifier-border) 1px,
+			transparent 1px,
+			transparent var(--gc-tl-hour-h)
+		),
+		repeating-linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--background-modifier-border) 45%, transparent) 0,
+			color-mix(in srgb, var(--background-modifier-border) 45%, transparent) 1px,
+			transparent 1px,
+			transparent calc(var(--gc-tl-hour-h) / 2)
+		);
+}
+
+.gc-week-view__day-col--today {
+	background-color: var(--background-primary-alt);
+}
+
+.gc-week-view__day-col--drag-over {
+	background-color: var(--background-modifier-hover);
+}
+
+/* 时间块：top/height/left/width 由组件按分钟与 lane 内联定位 */
+.gc-week-view__time-block {
+	position: absolute;
+	border-radius: var(--gc-radius-xs, 4px);
+	overflow: hidden;
+	min-width: 0;
+}
+
+/* 块内卡片高度由块容器按时长撑开（timeline 变体默认固定 24px，此处覆盖） */
+.gc-week-view__time-block .gc-task-card--timeline {
+	height: 100%;
+	min-height: var(--gc-tl-card-h);
+}
+
+/* 延续分段：平角 + 箭头指示（延续自前一日/次日） */
+.gc-week-view__time-block--continues-before {
+	border-top-left-radius: 0;
+	border-top-right-radius: 0;
+}
+
+.gc-week-view__time-block--continues-after {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.gc-week-view__time-block--continues-before::before,
+.gc-week-view__time-block--continues-after::after {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 9px;
+	line-height: 1;
+	color: var(--text-muted);
+	z-index: 2;
+	pointer-events: none;
+}
+
+.gc-week-view__time-block--continues-before::before {
+	content: '▲';
+	top: 1px;
+}
+
+.gc-week-view__time-block--continues-after::after {
+	content: '▼';
+	bottom: 1px;
+}
+
+/* 超出 lane 上限的叠加块：加阴影区分 */
+.gc-week-view__time-block--stacked {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* 块右上角时刻标签 */
+.gc-week-view__time-block-time {
+	position: absolute;
+	top: 1px;
+	right: 3px;
+	z-index: 2;
+	font-size: 10px;
+	line-height: 1.3;
+	padding: 0 3px;
+	border-radius: 3px;
+	background-color: color-mix(in srgb, var(--background-primary) 80%, transparent);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+/* resize 手柄（仅真实起止边缘渲染）：6px 命中区 + 悬停视觉条 */
+.gc-week-view__handle {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 6px;
+	cursor: ns-resize;
+	z-index: 3;
+}
+
+.gc-week-view__handle--top {
+	top: 0;
+}
+
+.gc-week-view__handle--bottom {
+	bottom: 0;
+}
+
+.gc-week-view__handle::after {
+	content: '';
+	position: absolute;
+	left: 20%;
+	right: 20%;
+	height: 2px;
+	border-radius: 1px;
+	background-color: var(--interactive-accent);
+	opacity: 0;
+	transition: opacity var(--gc-dur-fast) var(--gc-ease-out);
+}
+
+.gc-week-view__handle--top::after {
+	top: 2px;
+}
+
+.gc-week-view__handle--bottom::after {
+	bottom: 2px;
+}
+
+.gc-week-view__time-block:hover .gc-week-view__handle::after,
+.gc-week-view__handle:hover::after {
+	opacity: 0.9;
+}
+
+/* 空白快速创建 ghost：hover 提示 / 拖拽选区 */
+.gc-week-view__ghost {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	z-index: 5;
+	border: 1px dashed var(--interactive-accent);
+	border-radius: var(--gc-radius-xs, 4px);
+	background-color: color-mix(in srgb, var(--interactive-accent) 10%, transparent);
+	pointer-events: none;
+}
+
+.gc-week-view__ghost--dragging {
+	border-style: solid;
+	background-color: color-mix(in srgb, var(--interactive-accent) 18%, transparent);
+}
+
+.gc-week-view__ghost-label {
+	position: absolute;
+	top: 2px;
+	left: 3px;
+	font-size: 10px;
+	line-height: 1.3;
+	padding: 0 3px;
+	border-radius: 3px;
+	background-color: var(--background-primary);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.gc-week-view__ghost-plus {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--interactive-accent);
+	opacity: 0.75;
+}
+
+.gc-week-view__ghost--dragging .gc-week-view__ghost-plus {
+	display: none;
+}
+
+/* 拖放吸附指示线 */
+.gc-week-view__drop-line {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background-color: var(--interactive-accent);
+	opacity: 0.75;
+	z-index: 6;
+	pointer-events: none;
+}
+
+/* 整块拖动的落点预览（上边缘吸附位置 + 任务时长的虚拟块） */
+.gc-week-view__drop-preview {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	z-index: 9;
+	border: 1px dashed var(--interactive-accent);
+	border-radius: var(--gc-radius-xs, 4px);
+	background-color: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+	pointer-events: none;
+}
+
+.gc-week-view__drop-line::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: -2px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+}
+
+/* resize 拖拽时的时间气泡（挂载于 body，fixed 定位） */
+.gc-week-view__resize-tip {
+	position: fixed;
+	z-index: 1000;
+	pointer-events: none;
+	background-color: var(--background-primary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--gc-radius-xs, 4px);
+	padding: 2px 6px;
+	font-size: 11px;
+	color: var(--text-normal);
+	font-variant-numeric: tabular-nums;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+	white-space: nowrap;
+}
+
+/* 当前时间指示线 */
+.gc-week-view__timeline-current-time {
+	position: absolute;
+	left: 48px;
+	right: 0;
+	height: 2px;
+	background-color: var(--interactive-accent);
+	z-index: 10;
+	pointer-events: none;
+}
+
+.gc-week-view__timeline-current-time::before {
+	content: '';
+	position: absolute;
+	left: -5px;
+	top: -3px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--interactive-accent);
+}
+
+/* 触屏：resize 手柄禁止浏览器手势接管（纵向拖动专属），命中区放大 */
+@media (hover: none) {
+	.gc-week-view__handle {
+		height: 18px;
+		touch-action: none;
+	}
+
+	.gc-week-view__handle--top {
+		top: 0;
+	}
+
+	.gc-week-view__handle--bottom {
+		bottom: 0;
+	}
+}
+
+/* 任务块内文本多行换行：块高度由时长决定（主），文本填充可用空间并随块裁剪（从）。
+   仅作用于时间块；全天条（固定 24px）与日视图槽位保持单行 */
+.gc-week-view__time-block .gc-task-card--timeline {
+	flex-wrap: wrap;
+	/* 垂直居中；safe 在内容溢出块高时回退为顶部对齐（避免上下两端同时被裁） */
+	align-content: safe center;
+	align-items: center;
+}
+
+.gc-week-view__time-block .gc-task-card--timeline .gc-task-card__text {
+	white-space: normal;
+	word-break: break-word;
+	text-overflow: clip;
+	flex: 1 1 0;
+	min-width: 0;
+	/* 高度钳制在卡片（=块）内：不再向 flex 行高贡献超出部分，
+	   复选框/标签的居中参考系回到块本身；文本超出仍由 overflow 裁剪 */
+	max-height: 100%;
+}
+
+.gc-week-view__time-block .gc-task-card--timeline .gc-task-card__tags {
+	max-width: 100%;
+}
+
+/* 全天行折叠/收起行（极端重叠时收进 "+N"） */
+.gc-week-view__allday-more {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	height: var(--gc-tl-card-h);
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	font-size: 11px;
+	color: var(--text-muted);
+	background-color: var(--background-primary-alt);
+	border: 1px dashed var(--background-modifier-border);
+	border-radius: var(--gc-radius-xs, 4px);
+	cursor: pointer;
+	user-select: none;
+	transition: background-color var(--gc-dur-fast) var(--gc-ease-out);
+}
+
+.gc-week-view__allday-more:hover {
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}

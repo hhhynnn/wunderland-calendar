@@ -1,0 +1,204 @@
+/* ==================== Day View Sub-Components ==================== */
+/* BEM命名: gc-day-view Elements */
+
+/* 笔记区标题栏容器 */
+.gc-day-view__notes-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.gc-day-view__notes-header .gc-day-view__title {
+	margin: 0;
+	padding: 0;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+/* 模式切换按钮 */
+.gc-embedded-editor__mode-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+	border-radius: 4px;
+	color: var(--text-muted);
+	transition: color 0.15s, background-color 0.15s;
+	flex-shrink: 0;
+}
+
+.gc-embedded-editor__mode-toggle:hover {
+	color: var(--text-normal);
+	background-color: var(--background-modifier-hover);
+}
+
+.gc-day-view__task-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	overflow-y: auto;
+	flex: 1;
+	min-height: 0;
+}
+
+/* ==================== Day View Timeline ==================== */
+.gc-day-view__timeline {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.gc-day-view__allday {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 4px 0;
+	border-bottom: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary-alt);
+}
+
+.gc-day-view__allday-label {
+	font-size: 11px;
+	color: var(--text-muted);
+	padding: 2px 4px;
+	flex-shrink: 0;
+}
+
+.gc-day-view__allday-tasks {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.gc-day-view--horizontal .gc-day-view__section--tasks {
+	flex: 1 1 50%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding-right: 8px;
+	border-right: 1px solid var(--divider-color);
+	min-height: 0;
+}
+
+.gc-day-view--tasks-only {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+}
+
+.gc-day-view--horizontal .gc-day-view__section--notes {
+	flex: 1 1 50%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding-left: 8px;
+	min-height: 0;
+}
+
+.gc-day-view__divider {
+	width: 8px;
+	background-color: transparent;
+	cursor: col-resize;
+	transition: background-color 0.2s;
+	flex-shrink: 0;
+}
+
+.gc-day-view__divider:hover {
+	background-color: var(--interactive-accent);
+}
+
+.gc-day-view--vertical .gc-day-view__section--tasks {
+	flex: 1 1 50%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding-bottom: 8px;
+	border-bottom: 1px solid var(--divider-color);
+	min-height: 0;
+}
+
+.gc-day-view--vertical .gc-day-view__title {
+	margin: 0 0 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--text-normal);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.gc-day-view--vertical .gc-day-view__task-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	overflow-y: auto;
+	flex: 1;
+	min-height: 0;
+}
+
+.gc-day-view--vertical .gc-day-view__section--notes {
+	flex: 1 1 50%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding-top: 8px;
+	min-height: 0;
+}
+
+.gc-day-view__divider--vertical {
+	height: 8px;
+	background-color: transparent;
+	cursor: row-resize;
+	transition: background-color 0.2s;
+	flex-shrink: 0;
+}
+
+.gc-day-view__notes-body {
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--text-normal);
+}
+
+
+/* 全天区列表项（≥24h 长区间任务带时刻标注） */
+.gc-day-view__allday-item {
+	position: relative;
+	min-width: 0;
+}
+
+.gc-day-view__allday-time {
+	position: absolute;
+	top: 2px;
+	right: 4px;
+	z-index: 2;
+	font-size: 10px;
+	line-height: 1.3;
+	padding: 0 3px;
+	border-radius: 3px;
+	background-color: color-mix(in srgb, var(--background-primary) 80%, transparent);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+/* 全天区拖放高亮 */
+.gc-day-view__allday.gc-day-view__allday--drag-over {
+	background-color: var(--gc-hover-wash);
+	outline: 2px dashed var(--interactive-accent);
+	outline-offset: -2px;
+	border-radius: 4px;
+}

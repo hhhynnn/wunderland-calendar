@@ -1,0 +1,297 @@
+/* ============================================
+   月视图组件（Month View Components）
+   BEM: gc-month-view__*
+   视觉语言：网格式 — 细线分隔日期格子（border-right + border-bottom 拼合），
+   无卡片圆角/无悬浮阴影/无 gap，日期头部整条淡色底与任务区分层，
+   今天用 accent 淡染整格 + 数字反白圆徽标
+   ============================================ */
+
+/* 切月动画容器：铺满内容区并为 popLayout 退场面板提供定位锚点，裁切水平滑动 */
+.gc-month-anim {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* 星期标签 - Grid 第1行 */
+.gc-month-view__weekday {
+	font-size: var(--gc-font-xs);
+	font-weight: 600;
+	color: var(--text-muted);
+	text-align: center;
+	padding: 4px 4px;
+	/* 确保在Grid第1行 */
+	grid-row: 1;
+	letter-spacing: 0.02em;
+	user-select: none;
+	border-right: 1px solid var(--gc-border-hairline);
+	border-bottom: 1px solid var(--gc-border-hairline);
+	background: var(--background-primary);
+}
+
+/* 空占位 - 第1行第1列 */
+.gc-month-view__weekday--empty {
+	visibility: hidden;
+}
+
+/* 周编号 - 位于每周的第1列 */
+.gc-month-view__week-number {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--gc-font-xxs);
+	font-weight: 600;
+	color: var(--text-faint);
+	user-select: none;
+	border-right: 1px solid var(--gc-border-hairline);
+	border-bottom: 1px solid var(--gc-border-hairline);
+	background: var(--background-primary);
+	/* grid位置由组件内联样式设置 */
+}
+
+/* 日期格 — 圆角卡片 */
+/* 日格：细线网格风格——无圆角/无卡片边框/无阴影，用 border-right+bottom 拼合。
+   无 min-height：行高由网格严格均分（minmax(0,1fr)），内容超出靠 overflow:hidden 裁切；
+   固定最小高度会让格子溢出行而不是抬高行 */
+.gc-month-view__day-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	padding: 6px 2px 6px 2px;
+	gap: 2px;
+	background-color: var(--background-primary);
+	border-right: 1px solid var(--gc-border-hairline);
+	border-bottom: 1px solid var(--gc-border-hairline);
+	cursor: pointer;
+	transition: background-color var(--gc-dur-fast) var(--gc-ease-out);
+	overflow: hidden;
+}
+
+.gc-month-view__day-cell:hover {
+	background-color: color-mix(in srgb, var(--gc-accent) 3%, var(--background-primary));
+}
+
+.gc-month-view__day-cell:focus-visible {
+	outline: 2px solid var(--gc-accent);
+	outline-offset: -2px;
+}
+
+/* 日期头部：数字 + 农历，左对齐；整条底色 + 发丝线与任务区分层。
+   负外边距吸收 cell 的 6px/2px padding 铺满格子；条高 6+22+3+1=32px
+   须与 MonthView.tsx 的 SPAN_HEADER_OFFSET_PX 对齐（横跨条自此线下开始）。
+   底色半透明：今天淡染/hover/拖放高亮设在 cell 上，仍能透显。
+   宽度用 align-self:stretch 而非 width:100%：stretch 会计入负外边距，
+   在 Obsidian 全局 border-box 下 100% 会把 padding 扣进宽度、两端各缩 2px */
+.gc-month-view__day-header {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	align-self: stretch;
+	gap: 6px;
+	margin: -6px -2px 0;
+	padding: 6px 2px 3px;
+	background-color: color-mix(in srgb, var(--text-normal) 6%, transparent);
+	border-bottom: 1px solid var(--gc-border-hairline);
+}
+
+/* 日期数字（今天变 accent 反白圆徽标） */
+.gc-month-view__day-cell .gc-month-view__day-number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 4px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--text-normal);
+	border-radius: var(--gc-radius-full);
+	transition:
+		background-color var(--gc-dur-fast) var(--gc-ease-out),
+		color var(--gc-dur-fast) var(--gc-ease-out);
+}
+
+/* 农历文本（字号由设置内联注入，此处只定色彩基调） */
+.gc-month-view__day-cell .gc-month-view__lunar-text {
+	color: var(--text-muted);
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 今天：accent 淡染 + 数字反白徽标 */
+.gc-month-view__day-cell--today {
+	background-color: color-mix(in srgb, var(--gc-accent) 6%, var(--background-primary));
+}
+
+.gc-month-view__day-cell--today:hover {
+	background-color: color-mix(in srgb, var(--gc-accent) 9%, var(--background-primary));
+}
+
+.gc-month-view__day-cell--today .gc-month-view__day-number {
+	background-color: var(--gc-accent);
+	color: var(--gc-on-accent);
+	font-weight: 700;
+}
+
+.gc-month-view__day-cell--today .gc-month-view__lunar-text {
+	color: var(--gc-accent);
+}
+
+/* 非当月日期：整格弱化，不用透明度砸内容 */
+.gc-month-view__day-cell--outside-month {
+	background-color: var(--background-secondary);
+}
+
+.gc-month-view__day-cell--outside-month .gc-month-view__day-number {
+	color: var(--text-faint);
+	font-weight: 500;
+}
+
+/* 任务列表 */
+.gc-month-view__tasks {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	width: 100%;
+	margin-top: 2px;
+	flex: 1;
+	overflow: hidden;
+}
+
+/* 格内任务药丸：timeline 变体在月视图的适配——去边框去色条，灰底精简（与横跨条一致） */
+.gc-month-view__tasks .gc-task-card--timeline {
+	min-height: 18px;
+	font-size: 11px;
+	border: none;
+	border-radius: 0;
+	background-color: var(--background-primary-alt);
+}
+
+/* "更多"提示 chip */
+.gc-month-view__task-more {
+	font-size: var(--gc-font-xxs);
+	color: var(--text-faint);
+	padding: 1px 8px;
+	align-self: flex-start;
+	border-radius: var(--gc-radius-full);
+	transition:
+		color var(--gc-dur-fast) var(--gc-ease-out),
+		background-color var(--gc-dur-fast) var(--gc-ease-out);
+}
+
+.gc-month-view__task-more:hover {
+	color: var(--text-muted);
+	background-color: var(--background-modifier-hover);
+}
+
+
+/* 手机/窄窗口（宽度断点）：行改内容尺寸可滚动，格子保留最小高度触发滚动 */
+@media (max-width: 520px) {
+	.gc-month-view__day-cell {
+		min-height: 64px;
+	}
+}
+
+/* 手机（仅设备信号 body.gc-is-phone，桌面窄窗口不降级信息）：格内任务降级为状态色点 */
+body.gc-is-phone .gc-month-view__task-item {
+	height: 5px;
+	min-height: 5px;
+	padding: 0;
+	margin: 1px 0 2px;
+	border-radius: 2px;
+	background-color: var(--task-bg-color, var(--interactive-accent));
+	overflow: hidden;
+	font-size: 0;
+}
+
+body.gc-is-phone .gc-month-view__task-item > * {
+	display: none;
+}
+
+body.gc-is-phone .gc-month-view__task-more {
+	font-size: 9px;
+}
+
+/* ============================================
+   跨日横跨条带（buildMonthTimelineModel 跨日区间任务）
+   每周行一条 overlay 带，格内任务经 padding-top 让位
+   ============================================ */
+.gc-month-view__span-strip {
+	position: relative;
+	z-index: 1;
+	pointer-events: none;
+	margin: 0 1px;
+	/* 行数超上限的极端配置下，条带随 max-height 钳制裁切，不溢出到下一周 */
+	overflow: hidden;
+}
+
+/* 横跨条：容器透明无装饰（与周视图统一），视觉完全靠内部 TaskCard */
+.gc-month-view__span-bar {
+	position: absolute;
+	height: 18px;
+	min-width: 0;
+	overflow: hidden;
+	pointer-events: auto;
+}
+
+.gc-month-view__span-bar .gc-task-card--timeline {
+	height: 100%;
+	border: none;
+	border-radius: 0;
+	background-color: var(--background-primary-alt);
+}
+
+.gc-month-view__span-bar--continues-before {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.gc-month-view__span-bar--continues-after {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.gc-month-view__span-bar--stacked {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.gc-month-view__span-bar-time {
+	position: absolute;
+	top: 1px;
+	right: 3px;
+	z-index: 2;
+	font-size: 9px;
+	line-height: 1.3;
+	padding: 0 3px;
+	border-radius: 3px;
+	background-color: color-mix(in srgb, var(--background-primary) 80%, transparent);
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+/* 手机端：横跨条瘦身为色带（无文字），与格内色点风格一致 */
+@media (max-width: 520px) {
+	.gc-month-view__span-bar {
+		height: 5px;
+		min-height: 5px;
+		border-left-width: 0;
+		background-color: var(--task-bg-color, var(--interactive-accent));
+		overflow: hidden;
+		font-size: 0;
+	}
+
+	.gc-month-view__span-bar > * {
+		display: none;
+	}
+
+	.gc-month-view__span-bar-time {
+		display: none;
+	}
+}

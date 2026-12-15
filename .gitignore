@@ -1,0 +1,7 @@
+/dist/
+/upstream/main.js
+/upstream/styles.css
+node_modules/
+data.json
+.env*
+.DS_Store

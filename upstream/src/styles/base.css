@@ -1,0 +1,311 @@
+/* ========================================
+   LAYER 2: Tools (工具层)
+   Not applicable for plain CSS
+   ======================================== */
+
+/* ========================================
+   LAYER 3: Generic (通用层)
+   Reset & Normalize
+   ======================================== */
+/* Obsidian默认样式，无需额外reset */
+
+/* ========================================
+   LAYER 4: Base (基础层)
+   HTML Element Defaults
+   ======================================== */
+/* 本项目主要使用类名，基础样式较少 */
+
+/* ========================================
+   LAYER 5: Objects (对象层)
+   Layout Structures (No Visuals)
+   ======================================== */
+
+/* React 应用根容器：工具栏 + 内容区的纵向 flex 骨架。
+   内容区高度 = 视口 − 工具栏（flex 分配），避免 height:100% 与
+   工具栏占位叠加造成的恒定溢出（瀑布流模式下外层多出 ~一个工具栏高度的滚动空间） */
+.gantt-calendar-app {
+	display: flex;
+	flex-direction: column;
+}
+
+/* Main Container */
+.calendar-content {
+	padding: 12px;
+	box-sizing: border-box;
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+.calendar-content.gantt-mode {
+	overflow: auto;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+
+.view-content.gantt-root {
+	overflow: hidden;
+}
+
+/* Calendar Grid Layouts */
+.gc-week-view__grid {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	margin-top: 0;
+	flex: 1;
+	overflow: visible;
+	min-height: 0;
+	position: relative;
+}
+
+.gc-week-view__header-row {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 0;
+	flex-shrink: 0;
+	z-index: 5;
+	position: sticky;
+	top: 0;
+}
+
+.gc-week-view__tasks-grid {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 0;
+	overflow-y: visible;
+	overflow-x: hidden;
+	flex: 1 1 auto;
+	min-height: 0;
+	position: relative;
+}
+
+/* Gantt Layout Objects */
+/* BEM命名: gc-view--gantt */
+.gc-view.gc-view--gantt {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	position: relative;
+}
+
+.gc-gantt-view__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	gap: 0;
+	overflow: hidden;
+}
+
+.gc-gantt-view__task-list {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	overflow-x: hidden;
+	min-height: 0;
+	padding-right: 4px;
+	display: grid;
+	grid-auto-rows: 40px;
+	gap: 6px;
+	align-content: start;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.gc-gantt-view__task-list::-webkit-scrollbar {
+	display: none;
+}
+
+.gc-gantt-view__time {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	overflow: hidden;
+}
+
+.gc-gantt-view__bars-grid {
+	display: grid;
+	grid-auto-rows: 40px;
+	gap: 6px;
+	align-content: start;
+}
+
+/* ==================== Year/Month/Week Layout ==================== */
+/* BEM命名: gc-view--year/--month/--week */
+.gc-view.gc-view--year {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* BEM: 年视图月份网格 — CSS auto-fill 响应式布局 */
+.gc-view--year .gc-year-view__months {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 300px));
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	padding: 12px;
+	align-content: start;
+}
+
+/* ========================================
+   月视图单一Grid布局（7行8列）— 网格式
+   容器提供顶/左边界，格子用右/下边界拼合细线网格
+   ======================================== */
+.gc-view.gc-view--month {
+	display: grid;
+	/* 7行: 第1行星期标题(自动高度) + 6行日期(严格均分，minmax(0,·) 使内容不撑高行——
+	   月视图无滚动，格子内容超出时自行裁切，保证 6 周始终完整可见) */
+	grid-template-rows: auto repeat(6, minmax(0, 1fr));
+	/* 8列: 第1列周数(40px固定) + 7列星期(均分) */
+	grid-template-columns: 40px repeat(7, 1fr);
+	gap: 0;
+	height: 100%;
+	padding: 0;
+	overflow: hidden;
+	border-top: 1px solid var(--gc-border-hairline);
+	border-left: 1px solid var(--gc-border-hairline);
+}
+
+/* Week/Day Layout */
+.gc-view.gc-view--week {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	flex: 1;
+	overflow: visible;
+	height: auto;
+}
+
+.gc-week-view__days {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	gap: 12px;
+}
+
+/* ==================== Day View Layout ==================== */
+/* BEM命名: gc-day-view, gc-view */
+.gc-day-view,
+.gc-view.gc-view--day {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 100%;
+	margin: 0;
+	height: auto;
+	flex: 1;
+	overflow-y: visible;
+	padding: 12px;
+}
+
+/* 水平分屏布局修饰符 */
+.gc-day-view--horizontal {
+	display: flex;
+	gap: 0;
+	width: 100%;
+	height: 100%;
+	flex: 1;
+	min-height: 0;
+}
+
+/* 垂直分屏布局修饰符 */
+.gc-day-view--vertical {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	width: 100%;
+	height: 100%;
+	flex: 1;
+	min-height: 0;
+}
+
+/* ==================== Task View Layout ==================== */
+/* BEM命名: gc-view--task (Modifier) */
+.gc-view--task {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px;
+	height: auto;
+	flex: none;
+	overflow: visible;
+	width: 100%;
+}
+
+/* ==================== Task View 序号列 ==================== */
+/* BEM命名: gc-task-view__row / gc-task-view__index
+   与甘特图序号列（muted / 居中 / 小字号 / 中等字重）保持同一视觉语言 */
+.gc-task-view__row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.gc-task-view__index {
+	flex: 0 0 32px;
+	/* 13px = 卡片 1px 边框 + 10px 内边距 + 与首行文字行盒的半高差，
+	   使序号垂直居中于任务标题首行（卡片首行行高 1.4 倍 font-sm） */
+	padding-top: 13px;
+	font-size: var(--gc-font-xs);
+	font-weight: 500;
+	line-height: 1.2;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+	text-align: center;
+	user-select: none;
+}
+
+/* 行悬停时序号提亮，强化"序号 ↔ 卡片"的同一行归属 */
+.gc-task-view__row:hover .gc-task-view__index {
+	color: var(--text-normal);
+}
+
+/* 卡片占满序号列之外的宽度；min-width:0 允许长内容收缩而非撑破行 */
+.gc-task-view__row .gc-task-card {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+
+/* ========================================
+   触屏设备适配（移动端 / 触控屏）
+   加大点击区；触屏无 hover，移除粘滞微动效
+   ======================================== */
+
+@media (hover: none) {
+	.gc-toolbar__btn,
+	.gc-toolbar__view-selector-btn,
+	.gc-task-card,
+	.gc-dropdown-menu__item,
+	.gc-context-menu__item,
+	.gc-month-view__day-cell,
+	.gc-sidebar__tab-button {
+		min-height: 32px;
+	}
+
+	/* 触屏无 hover 状态，避免悬停微动效残留 */
+	.gc-task-card:hover {
+		transform: none;
+		box-shadow: none;
+	}
+}
+
+/* 手机端：月视图容器允许纵向滚动（原 overflow:hidden 会裁掉底部行）。
+   行改回内容尺寸（auto 轨道既有内容下限又均分剩余空间），配合格子 min-height 触发滚动；
+   桌面行模板 minmax(0,1fr) 严格均分不随内容增长，滚动永远不会触发 */
+@media (max-width: 520px) {
+	.gc-view.gc-view--month {
+		overflow-y: auto;
+		grid-template-rows: auto repeat(6, auto);
+	}
+}
