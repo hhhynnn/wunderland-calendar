@@ -1,0 +1,42 @@
+name: Prepare an Obsidian release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag matching manifest.json
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - name: Build and verify the tagged version
+        run: |
+          node -e 'if (require("./manifest.json").version !== process.env.RELEASE_TAG) throw new Error("The tag must match the manifest version.")'
+          npm ci
+          npm ci --prefix upstream
+          npm test
+      - name: Create a draft with the installable assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="$RUNNER_TEMP/wunderland-notes.md"
+          awk -v version="$RELEASE_TAG" '$0 == "## " version { active = 1; next } active && /^## / { exit } active { print }' CHANGELOG.md > "$notes"
+          printf '\n[Installation and migration instructions](https://github.com/hhhynnn/wunderland-calendar#install-from-a-release)\n' >> "$notes"
+          gh release create "$RELEASE_TAG" --draft --verify-tag \
+            --title "Wunderland Calendar $RELEASE_TAG" --notes-file "$notes" \
+            dist/main.js dist/manifest.json dist/styles.css
