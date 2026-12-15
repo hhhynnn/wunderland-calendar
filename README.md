@@ -1,4 +1,4 @@
-# Wunderland Calendar
+# wunderland calendar
 
 Plan Markdown tasks in day, week, month, and year views, or review them in a filterable task list. Drag tasks to reschedule them, organize them with tags, and use the annual heatmap to see when tasks are due or completed. Wunderland Calendar reads both Tasks-style emoji dates and Dataview inline task fields.
 
