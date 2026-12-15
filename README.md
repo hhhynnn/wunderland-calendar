@@ -26,16 +26,13 @@ npm ci --prefix upstream
 npm run build
 ```
 
-The three installable files are generated in `dist/`. The `upstream/` folder contains the TypeScript, styles, tests, and dependency lockfile from Gantt Calendar 1.6.2 at commit `529bed09d78cd8fdfa4750c9b7feaa2406a4d62e`. The build bundles that source with esbuild and applies the JavaScript and CSS patches in `patches/`. Those patches preserve changes originally made directly to the personal build. A patch that cannot be applied stops the build.
+The three installable files are generated in `dist/`. The `upstream/` folder contains the TypeScript, styles, tests, and dependency lockfile from Gantt Calendar 1.6.2 at commit `529bed09d78cd8fdfa4750c9b7feaa2406a4d62e`. The build bundles that source with esbuild and applies the JavaScript and CSS patches in `patches/`. These patches preserve changes made to the personal build and remove the sync entry points. The build eliminates the unused connectors and fails if it detects sync code in the installable bundle.
 
 `npm test` runs the upstream regression suite and builds and syntax-checks the patched plugin. When editing the patches, rebuild and smoke-test the result in Obsidian.
 
-## Network access
+## Task storage
 
-The calendar and task list work offline with Markdown files in your vault. Configured integrations contact the service you choose and require access to that account or server.
-
-- Feishu uses Feishu’s OAuth and Open Platform APIs to sign in and sync tasks. Depending on the sync direction and filters you configure, task titles, descriptions, dates, and completion status can be sent to Feishu.
-- The Microsoft To Do connector uses Microsoft Graph for task access. Calendar connectors use Google Calendar, Outlook, iCloud, or the CalDAV server you configure to access calendar data. These services receive the authentication and calendar data needed for the requested integration.
+The calendar and task list work offline with Markdown files in your vault. Tasks previously imported by synchronization can still be edited in their Markdown notes.
 
 ## Credits and license
 

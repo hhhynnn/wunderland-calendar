@@ -1,0 +1,1250 @@
+--- a/calendar.js
++++ b/calendar-local-only.js
+@@ -12894,9 +12894,6 @@ var Fr,
+         noTasks: "No tasks",
+         error: "Error",
+         ready: "Ready",
+-        notSynced: "Not synced",
+-        syncedAt: "Synced {{time}}",
+-        syncedYesterdayAt: "Yesterday {{time}}",
+         today: "Today",
+         clear: "Clear",
+         none: "None",
+@@ -13008,7 +13005,6 @@ var Fr,
+       main: {
+         ribbonTooltip: "Wunderland Calendar",
+         taskCacheInitFailed: "Task cache initialization failed",
+-        notSynced: "\u2014 Not synced",
+         synced: "Synced {{time}}",
+         yesterday: "Yesterday {{time}}",
+       },
+@@ -13018,7 +13014,6 @@ var Fr,
+           calendar: "Calendar",
+           views: "Views",
+           tasks: "Tasks",
+-          sync: "Sync",
+           generalDesc:
+             "Language, default view, time format, task card click action, developer mode",
+           calendarDesc:
+@@ -13027,7 +13022,6 @@ var Fr,
+             "Day/week/month/year views, Gantt chart, task card display",
+           tasksDesc:
+             "Task parsing & global filter, creation defaults, task statuses",
+-          syncDesc: "Feishu task sync and push filters",
+         },
+         general: {
+           groupTitle: "General",
+@@ -13375,421 +13369,6 @@ var Fr,
+             sidebar: "Sidebar",
+           },
+         },
+-        sync: {
+-          groupTitle: "Feishu Task Sync",
+-          syncConfigGroupTitle: "Sync Configuration",
+-          taskList: {
+-            name: "Task List",
+-            description: "Fetch available task lists from Feishu account",
+-            buttonText: "Fetch Task Lists",
+-          },
+-          targetFile: {
+-            name: "Feishu sync target file",
+-            description:
+-              "Tasks pulled from Feishu will be written to this Markdown file. Supports subdirectory paths (e.g. Projects/feishu-tasks.md). File and folders are auto-created if missing. Type a path or click the search icon to pick an existing file.",
+-            placeholder: "gantt-calendar-feishu-sync.md",
+-          },
+-          direction: {
+-            name: "Sync Direction",
+-            description: "Choose the direction of task synchronization",
+-            options: {
+-              bidirectional: "Bidirectional",
+-              importOnly: "Import Only (from Feishu)",
+-              exportOnly: "Export Only (to Feishu)",
+-            },
+-          },
+-          conflictResolution: {
+-            name: "Conflict Resolution",
+-            description:
+-              "How to handle conflicts when both local and Feishu tasks are modified simultaneously",
+-            options: {
+-              localWin: "Local Wins",
+-              remoteWin: "Feishu Wins",
+-              newestWin: "Newest Wins",
+-            },
+-          },
+-          autoSyncInterval: {
+-            name: "Auto Sync Interval",
+-            description:
+-              "Time interval (minutes) between automatic syncs. Set to 0 to disable auto sync",
+-          },
+-          manualSync: {
+-            name: "Manual Sync",
+-            description:
+-              "Perform a sync operation immediately. 'Test Sync' only syncs the 5 most recent tasks for debugging.",
+-          },
+-          syncNow: {
+-            button: "Sync Now",
+-            confirmTitle: "Sync Now",
+-            confirmMessage: `About to perform a full bidirectional sync:
+-
+-\u2022 Obsidian \u2192 Feishu: Push all unsynchronized local tasks
+-\u2022 Feishu \u2192 Obsidian: Pull all unsynchronized remote tasks
+-\u2022 Synced tasks will be updated based on changes
+-\u2022 Conflicting tasks will be handled according to the current conflict strategy
+-
+-Please ensure sync parameters are properly configured.`,
+-            confirmText: "Start Sync",
+-            cancelText: "Cancel",
+-          },
+-          testSync: {
+-            button: "Test Sync",
+-            tooltip:
+-              "Bidirectionally sync the 5 most recent tasks for debugging",
+-            confirmTitle: "Test Sync",
+-            confirmMessage: `About to perform test sync (limited to 5 tasks):
+-
+-\u2022 Only syncs the 5 most recent tasks
+-\u2022 Bidirectional: Obsidian \u2194 Feishu
+-\u2022 Will not affect already synced tasks
+-
+-Proceed?`,
+-            confirmText: "Start Test",
+-            cancelText: "Cancel",
+-            complete: "Test sync complete: {{summary}}",
+-            completeWithErrors: "Test sync finished with errors: {{summary}}",
+-            error: "Test sync error: {{error}}",
+-          },
+-          disclaimer: {
+-            title: "Sync feature is under active development",
+-            warning:
+-              "This feature may have unknown stability issues. Please back up your vault before use to avoid data loss.",
+-            backupReminder: "Data is priceless. Back up first.",
+-          },
+-          statusHint: {
+-            fetchFirst:
+-              "\u2191 Please click 'Fetch Task Lists' above to get the list, then select a sync target.",
+-            notSelected:
+-              "\u26A0 No task list selected. Sync cannot proceed. Please select a task list below as the sync target.",
+-            selected:
+-              "\u2713 Task list selected, sync is ready. Target list: \u300C",
+-            suffix: "\u300D",
+-            listTitle: "Feishu Task Lists ({{count}})",
+-          },
+-          taskListCards: {
+-            creator: "Creator: {{id}}",
+-            members: "Members: {{count}}",
+-            deselect: "Deselect",
+-            select: "Select",
+-            testWrite: "Test Write",
+-            testWriteTitle:
+-              "Write 5 test tasks to this list to verify API connectivity",
+-            clearTasks: "Clear Tasks",
+-            clearTasksTitle:
+-              "Delete all Feishu tasks in this list (irreversible)",
+-            switchConfirm: {
+-              title: "Switch Task List",
+-              message: `\u26A0\uFE0F Switching task lists will trigger a full sync
+-
+-For ease of management, tasks in Obsidian will only sync to the currently selected target list
+-and will not be mixed with tasks from other Feishu lists.
+-
+-Confirm switching to list \u300C{{name}}\u300D?`,
+-              confirmText: "Switch",
+-              cancelText: "Cancel",
+-            },
+-            clearConfirm: {
+-              title: "Clear Tasks",
+-              message: `Are you sure you want to clear all tasks in list \u300C{{name}}\u300D?
+-
+-This will delete all Feishu tasks in this list and cannot be undone!`,
+-              confirmText: "Clear",
+-              cancelText: "Cancel",
+-            },
+-            deselectNotice: "Task list deselected, sync paused",
+-            switchConfirmTitle: "Switch Task List",
+-            switchConfirmMessage:
+-              "Switching will trigger full sync. Confirm switch to {{name}}?",
+-            switchConfirmButton: "Switch",
+-            switchNotice: "Switched to: {{name}}{{suffix}}",
+-            switchNoticeFullSync: " (full sync will be performed)",
+-            clearConfirmTitle: "Clear Tasks",
+-            clearConfirmMessage:
+-              "Delete all tasks in {{name}}? This cannot be undone!",
+-            clearConfirmButton: "Clear All",
+-          },
+-          account: {
+-            name: "Feishu Account",
+-            connected: "Connected",
+-            disconnected: "Not Connected",
+-            reconnect: "Re-authorize",
+-            connect: "Connect Feishu Account",
+-          },
+-          oauth: {
+-            appId: {
+-              label: "App ID",
+-              description: "App ID from Feishu Open Platform",
+-            },
+-            appSecret: {
+-              label: "App Secret",
+-              description:
+-                "App Secret from Feishu Open Platform, used to refresh tokens",
+-            },
+-            redirectUri: {
+-              label: "Redirect URL",
+-              description: "Callback URL after OAuth authorization",
+-            },
+-            authCode: {
+-              label: "Authorization Code",
+-              description:
+-                "Copy the code parameter from the browser callback URL and paste here, then click to get token",
+-              placeholder: "Paste authorization code...",
+-            },
+-            getToken: "Get Token",
+-            invalidCode: "Please enter a valid authorization code",
+-            authorizedUser: { label: "Authorized User" },
+-            testConnection: "Test connection, get user info",
+-            accessToken: {
+-              label: "Access Token",
+-              description: "Keep confidential, do not share",
+-              copyTooltip: "Copy full token",
+-              copied: "Copied to clipboard",
+-            },
+-            tokenStatus: {
+-              label: "Token Status",
+-              expired: "Token expired. Please re-authorize",
+-              expiresAt: "Expires: {{time}} ({{remaining}})",
+-              expiredTooltip: "Expired",
+-              validTooltip: "Valid",
+-              valid: "Valid",
+-            },
+-            refresh: "Refresh",
+-            reauthorizeTooltip: "Re-authorize",
+-            refreshTokenTooltip: "Try refreshing token",
+-            refreshTokenStatus: {
+-              label: "Refresh Token Status",
+-              expired: "Refresh token expired. Please re-authorize",
+-              expiresAt: "Expires: {{time}} ({{remaining}})",
+-              unknownExpiry:
+-                "Expiry unknown (will display after re-authorization)",
+-              unknownTooltip: "Time unknown",
+-              valid: "Expires: {{time}} ({{remaining}})",
+-              unknown: "Unknown",
+-            },
+-            revokeAuth: {
+-              label: "Revoke Authorization",
+-              description: "Clear saved Feishu authorization info",
+-              button: "Revoke Authorization",
+-              revoked: "Feishu authorization revoked",
+-            },
+-            invalidCodeNotice: "Please enter a valid authorization code",
+-            testConnectionTooltip: "Test connection and get user info",
+-            copyTokenTooltip: "Copy full token",
+-            copiedNotice: "Copied to clipboard",
+-            reauthorize: "Re-authorize",
+-            tryRefreshToken: "Try refreshing token",
+-            resetAuth: {
+-              label: "Revoke Authorization",
+-              description: "Clear saved Feishu authorization info",
+-              button: "Revoke Authorization",
+-              notice: "Feishu authorization revoked",
+-            },
+-            pleaseConfigureAppId: "Please configure App ID first",
+-            desktopOnly:
+-              "OAuth authorization is only available on desktop. Please complete setup on desktop, then sync here",
+-            completeAuthInBrowser:
+-              "Complete Feishu authorization in browser, then copy the code from the callback URL and paste here",
+-            exchangingCode: "Exchanging authorization code...",
+-            pleaseConfigureAppIdAndSecret:
+-              "Please configure Feishu App ID and App Secret first",
+-            apiMissingAccessToken:
+-              "Feishu API response error: missing access_token",
+-            authSuccess: "Feishu authorization successful!",
+-            codeExpired: "Authorization code expired. Please re-authorize",
+-            authFailed: "Authorization failed: {{error}}",
+-            tokenRefreshing: "Refreshing token...",
+-            noRefreshToken: "No refresh token. Please re-authorize",
+-            tokenRefreshSuccess: "Token refreshed successfully!",
+-            tokenRefreshFailed: "Refresh failed: {{error}}",
+-          },
+-          pushFilter: {
+-            groupTitle: "Push Filter",
+-            enabled: {
+-              name: "Enable Push Filter",
+-              description:
+-                "When enabled, only tasks matching filter conditions will be pushed to Feishu. Changes to already synced tasks will still be synced.",
+-            },
+-            completionStatus: {
+-              name: "Completion Status Filter",
+-              description:
+-                "Select which tasks to push. Already synced tasks are unaffected.",
+-              options: { all: "All Tasks", incompleteOnly: "Incomplete Only" },
+-            },
+-            dateFilter: {
+-              name: "Date Filter",
+-              description:
+-                "Only push tasks with dates after the specified date. A task matches if any date field matches.",
+-              all: "All",
+-              lastWeek: "1 Week",
+-              lastMonth: "1 Month",
+-              last3Months: "3 Months",
+-              lastHalfYear: "6 Months",
+-              lastYear: "1 Year",
+-              last6Months: "6 Months",
+-            },
+-            pathFilter: {
+-              name: "Path Filter",
+-              description:
+-                "Filter by file path, one path per line. Folders end with /",
+-              placeholder: `One path per line, e.g.:
+-projects/
+-Daily/Tasks.md`,
+-            },
+-          },
+-          notices: {
+-            cancelled: "Task list selection cancelled, sync paused.",
+-            switched: "Switched to task list: {{name}}{{suffix}}",
+-            fullSyncHint: " (full sync will be performed)",
+-            needAppId: "Please configure App ID first",
+-            browserAuth:
+-              "Please complete Feishu authorization in your browser, then copy the authorization code from the callback URL",
+-            exchangingCode: "Exchanging authorization code...",
+-            needAppCredentials:
+-              "Please configure Feishu App ID and App Secret first",
+-            feishuApiError:
+-              "Feishu API response format error: missing access_token",
+-            authSuccess: "Feishu authorization successful!",
+-            codeExpired:
+-              "Authorization code expired. Please re-authorize (code is valid for ~5 minutes)",
+-            authFailed: "Authorization failed: {{error}}",
+-            refreshingToken: "Refreshing token...",
+-            noRefreshToken: "No refresh token available. Please re-authorize",
+-            tokenRefreshed: "Token refreshed successfully!",
+-            refreshFailed: "Refresh failed: {{error}}, please re-authorize",
+-            notAuthorized:
+-              "Not authorized: please complete Feishu authorization first",
+-            unknown: "Unknown",
+-            connecting: "Testing Feishu connection...",
+-            connectionSuccess: "\u2705 Feishu connection test successful",
+-            userInfo: "User Info:",
+-            userName: "  Name: {{name}}",
+-            userEnName: "  English Name: {{name}}",
+-            userId: "  User ID: {{id}}",
+-            userOpenId: "  Open ID: {{id}}",
+-            userEmail: "  Email: {{email}}",
+-            tokenStatus: "Token Status:",
+-            expiryTime: "  Expiry: {{time}}",
+-            tokenStatusLine: "  Status: {{status}}",
+-            expired: "Expired",
+-            valid: "Valid",
+-            authorizedLists: "Authorized Lists: {{count}}",
+-            currentList: "Current List: {{name}}",
+-            connectionFailed: "\u274C Feishu connection test failed",
+-            errorInfo: "Error Info: {{message}}",
+-            errorCode: "Error Code: {{code}}",
+-            tokenExpiryHint: "Possible cause: Access Token invalid or expired",
+-            reAuthSuggestion:
+-              "Suggestion: Please re-authorize to get a new token",
+-            permissionIssue:
+-              "Possible cause: Insufficient permissions or app not approved",
+-            permissionSuggestion:
+-              "Suggestion: Check app permission configuration and review status",
+-            networkIssue: "Possible cause: Network connection issue",
+-            networkSuggestion:
+-              "Suggestion: Check network connection or firewall settings",
+-            pleaseAuth:
+-              "Please complete Feishu authorization in settings first",
+-            selectTaskList: "Please select a Feishu task list as sync target",
+-            authExpiredForSync:
+-              "Feishu authorization expired. Please re-authorize",
+-            pushedCount: "Pushed {{count}}",
+-            pulledCount: "Pulled {{count}}",
+-            pushConnector: ", ",
+-            noChange: "No changes",
+-            testSyncCompleteTitle: "Test sync complete: {{summary}}",
+-            testSyncComplete: "Test sync complete: {{summary}}",
+-            testSyncError: "Test sync error: {{error}}",
+-            fetching: "Fetching Feishu task lists...",
+-            noTaskLists:
+-              "No task lists found. Please create at least one task list in Feishu and try again.",
+-            fetchSuccess: "Successfully fetched {{count}} task lists",
+-            authExpired:
+-              "Authentication failed: Access Token is invalid or expired. Please re-authorize.",
+-            networkError:
+-              "Network error: Please check your network connection.",
+-            fetchFailed: "Failed to fetch task lists: {{error}}",
+-            testWriteConfirmTitle: "Test Write",
+-            testWriteConfirmMessage: `About to create 5 test tasks in list \u300C{{name}}\u300D to verify sync functionality.
+-
+-Proceed?`,
+-            testWriteConfirmOk: "Start Write",
+-            testWriteCancel: "Cancel",
+-            testWriteTo: "Writing test tasks to \u300C{{name}}\u300D...",
+-            virtualTaskSummary: "Test Task {{index}}/{{total}} - {{date}}",
+-            virtualTaskDesc:
+-              "Connectivity test task created by Wunderland Calendar. Safe to delete.",
+-            testWriteProgress: "Created {{created}}/5 test tasks...",
+-            testWriteComplete: "Test write complete: {{created}} succeeded",
+-            testWriteFailedCount: ", {{count}} failed",
+-            testWriteListInfo: `
+-List: {{name}}`,
+-            testWriteError: "Test write failed: {{error}}",
+-            clearingTasks: "Fetching tasks from \u300C{{name}}\u300D...",
+-            noTasksInList: "No tasks in list \u300C{{name}}\u300D",
+-            clearingTasksFound: "Found {{count}} tasks, deleting...",
+-            clearingProgress: "Deleted {{current}}/{{total}} tasks...",
+-            clearComplete: "Clear complete: {{deleted}} deleted",
+-            clearFailedCount: ", {{count}} failed",
+-            clearError: "Failed to clear tasks: {{error}}",
+-            getUserInfoFailed: "Failed to get user info",
+-            authRequired:
+-              "Please complete Feishu authorization in settings first",
+-            configRequired:
+-              "Please configure Feishu App ID and App Secret first",
+-            fetchingTaskLists: "Fetching task lists...",
+-            taskListsFetched: "Task lists fetched: {{count}}",
+-            authFailed401: "Authorization failed (401). Please re-authorize",
+-          },
+-          connectionTest: {
+-            unauthorized:
+-              "Not authorized: please complete Feishu authorization first",
+-            expireUnknown: "Unknown",
+-            testing: "Testing Feishu connection...",
+-            success: "Feishu connection test successful",
+-            userInfo: "User Info:",
+-            userName: "  Name: {{name}}",
+-            userEnName: "  English Name: {{name}}",
+-            userId: "  User ID: {{id}}",
+-            email: "  Email: {{email}}",
+-            tokenInfo: "Token Status:",
+-            expireTime: "  Expiry: {{time}}",
+-            tokenExpired: "Expired",
+-            tokenValid: "Valid",
+-            authorizedLists: "Authorized Lists: {{count}}",
+-            currentList: "Current List: {{name}}",
+-            failed: "Feishu connection test failed",
+-            errorInfo: "Error Info: {{message}}",
+-            errorCode: "Error Code: {{code}}",
+-            tokenExpiredStatus: "Token Status: {{status}}",
+-            possible401: "Possible cause: Access token invalid or expired",
+-            possible403: "Possible cause: Insufficient permissions",
+-            possibleNetwork: "Possible cause: Network connection issue",
+-            authExpired: "Feishu authorization expired. Please re-authorize",
+-          },
+-          groupTitles: { pushFilter: "Push Filter" },
+-          testWrite: {
+-            confirmMessage: "Write 5 test tasks to test API connectivity?",
+-            confirmButton: "Write Test Tasks",
+-            creating: "Creating test tasks...",
+-            virtualTaskTitle: "Test Task {{index}}",
+-            virtualTaskDesc:
+-              "Auto-generated test task {{index}} for API testing",
+-            progress: "Creating {{current}}/{{total}}",
+-            resultFailed: "Test write failed: {{count}}/{{total}}",
+-            result: "Test write complete: success {{success}}/{{total}}",
+-            listLabel: "Task List: {{name}} (ID: {{id}})",
+-            failed: "Test write error: {{error}}",
+-          },
+-          clearTasks: {
+-            fetching: "Fetching task list...",
+-            empty: "Task list is empty, nothing to clear",
+-            deleting: "Deleting tasks...",
+-            progress: "Deleting {{current}}/{{total}}",
+-            resultFailed: "Delete failed: {{count}}/{{total}}",
+-            result: "Tasks deleted: {{count}}",
+-            failed: "Clear tasks error: {{error}}",
+-          },
+-        },
+       },
+       modals: {
+         dateTimePicker: {
+@@ -14043,7 +13622,6 @@ List: {{name}}`,
+         },
+         more: { ariaLabel: "More actions" },
+         settingsButton: { ariaLabel: "Plugin Settings" },
+-        syncButton: { defaultTitle: "Feishu Sync" },
+         tagFilter: {
+           ariaLabel: "Tag Filter",
+           header: "Filter Tags",
+@@ -14155,33 +13733,10 @@ List: {{name}}`,
+         createdAndAdded: "Daily Note created and task added",
+         createFailed: "Failed to create Daily Note: {{error}}",
+       },
+-      sync: { feishuAuthRenewed: "Feishu authorization auto-renewed" },
+       commands: {
+         openCalendarView: "Open Calendar View",
+         openTaskView: "Open Task View",
+         openSidebarView: "Open Sidebar",
+-        feishuSync: "Feishu Task Bidirectional Sync",
+-        sync: {
+-          syncing: "\u{1F504} Syncing...",
+-          syncingFeishu: "\u{1F504} Syncing Feishu tasks...",
+-          stopSync: "Stop Sync",
+-          stopped: "Stopped",
+-          authRequired:
+-            "Please complete Feishu authorization in settings first",
+-          configRequired: "Please configure Feishu App ID and App Secret first",
+-          authExpired: "Feishu authorization expired, please re-authorize",
+-          syncFailed: "\u274C Sync Failed",
+-          syncSuccess: "\u2705 Synced",
+-          pushed: "pushed",
+-          pulled: "pulled",
+-          conflicted: "conflicted",
+-          skipped: "skipped",
+-          noChange: "No changes",
+-          autoSyncComplete: "Auto sync complete: {{summary}}",
+-          syncComplete: "Sync complete: {{summary}}",
+-          syncError: "Sync error: {{error}}",
+-          feishuSyncComplete: "Feishu sync complete: {{summary}}",
+-        },
+       },
+       views: {
+         yearView: {
+@@ -14385,9 +13940,6 @@ var bR,
+         noTasks: "\u6682\u65E0\u4EFB\u52A1",
+         error: "\u9519\u8BEF",
+         ready: "\u5C31\u7EEA",
+-        notSynced: "\u672A\u540C\u6B65",
+-        syncedAt: "\u540C\u6B65 {{time}}",
+-        syncedYesterdayAt: "\u6628\u65E5 {{time}}",
+         today: "\u4ECA\u5929",
+         clear: "\u6E05\u9664",
+         none: "\u65E0",
+@@ -14500,7 +14052,6 @@ var bR,
+         ribbonTooltip: "Wunderland Calendar",
+         taskCacheInitFailed:
+           "\u4EFB\u52A1\u7F13\u5B58\u521D\u59CB\u5316\u5931\u8D25",
+-        notSynced: "\u2014 \u672A\u540C\u6B65",
+         synced: "\u540C\u6B65 {{time}}",
+         yesterday: "\u6628\u65E5 {{time}}",
+       },
+@@ -14510,7 +14061,6 @@ var bR,
+           calendar: "\u65E5\u5386",
+           views: "\u89C6\u56FE",
+           tasks: "\u4EFB\u52A1",
+-          sync: "\u540C\u6B65",
+           generalDesc:
+             "\u8BED\u8A00\u3001\u9ED8\u8BA4\u89C6\u56FE\u3001\u65F6\u95F4\u683C\u5F0F\u3001\u4EFB\u52A1\u5361\u7247\u70B9\u51FB\u884C\u4E3A\u4E0E\u5F00\u53D1\u8005\u6A21\u5F0F",
+           calendarDesc:
+@@ -14519,8 +14069,6 @@ var bR,
+             "\u65E5/\u5468/\u6708/\u5E74\u89C6\u56FE\u3001\u7518\u7279\u56FE\u4E0E\u4EFB\u52A1\u5361\u7247\u663E\u793A",
+           tasksDesc:
+             "\u4EFB\u52A1\u89E3\u6790\u4E0E\u5168\u5C40\u8FC7\u6EE4\u3001\u521B\u5EFA\u9ED8\u8BA4\u503C\u3001\u4EFB\u52A1\u72B6\u6001",
+-          syncDesc:
+-            "\u98DE\u4E66\u4EFB\u52A1\u540C\u6B65\u4E0E\u63A8\u9001\u8FC7\u6EE4",
+         },
+         general: {
+           groupTitle: "\u901A\u7528",
+@@ -14878,482 +14426,6 @@ var bR,
+             sidebar: "\u4FA7\u8FB9\u680F",
+           },
+         },
+-        sync: {
+-          groupTitle: "\u98DE\u4E66\u4EFB\u52A1\u540C\u6B65",
+-          syncConfigGroupTitle: "\u540C\u6B65\u914D\u7F6E",
+-          taskList: {
+-            name: "\u4EFB\u52A1\u6E05\u5355",
+-            description:
+-              "\u83B7\u53D6\u98DE\u4E66\u8D26\u53F7\u4E2D\u53EF\u64CD\u4F5C\u7684\u4EFB\u52A1\u6E05\u5355",
+-            buttonText: "\u83B7\u53D6\u4EFB\u52A1\u6E05\u5355",
+-          },
+-          targetFile: {
+-            name: "\u98DE\u4E66\u540C\u6B65\u76EE\u6807\u6587\u4EF6",
+-            description:
+-              "\u4ECE\u98DE\u4E66\u62C9\u53D6\u7684\u4EFB\u52A1\u5C06\u5199\u5165\u6B64 Markdown \u6587\u4EF6\u3002\u652F\u6301\u5B50\u76EE\u5F55\u8DEF\u5F84\uFF08\u5982 Projects/feishu-tasks.md\uFF09\uFF0C\u6587\u4EF6\u6216\u6587\u4EF6\u5939\u4E0D\u5B58\u5728\u65F6\u81EA\u52A8\u521B\u5EFA\u3002\u5728\u4E0B\u65B9\u8F93\u5165\u6846\u4E2D\u8F93\u5165\u8DEF\u5F84\u6216\u70B9\u51FB\u641C\u7D22\u56FE\u6807\u9009\u62E9\u5DF2\u6709\u6587\u4EF6\u3002",
+-            placeholder: "gantt-calendar-feishu-sync.md",
+-          },
+-          direction: {
+-            name: "\u540C\u6B65\u65B9\u5411",
+-            description:
+-              "\u9009\u62E9\u4EFB\u52A1\u540C\u6B65\u7684\u65B9\u5411",
+-            options: {
+-              bidirectional: "\u53CC\u5411\u540C\u6B65",
+-              importOnly: "\u4EC5\u5BFC\u5165\uFF08\u4ECE\u98DE\u4E66\uFF09",
+-              exportOnly: "\u4EC5\u5BFC\u51FA\uFF08\u5230\u98DE\u4E66\uFF09",
+-            },
+-          },
+-          conflictResolution: {
+-            name: "\u51B2\u7A81\u89E3\u51B3\u7B56\u7565",
+-            description:
+-              "\u5F53\u672C\u5730\u548C\u98DE\u4E66\u4EFB\u52A1\u540C\u65F6\u4FEE\u6539\u65F6\u7684\u5904\u7406\u65B9\u5F0F",
+-            options: {
+-              localWin: "\u672C\u5730\u4F18\u5148",
+-              remoteWin: "\u98DE\u4E66\u4F18\u5148",
+-              newestWin: "\u6700\u65B0\u4FEE\u6539\u4F18\u5148",
+-            },
+-          },
+-          autoSyncInterval: {
+-            name: "\u81EA\u52A8\u540C\u6B65\u95F4\u9694",
+-            description:
+-              "\u81EA\u52A8\u540C\u6B65\u7684\u65F6\u95F4\u95F4\u9694\uFF08\u5206\u949F\uFF09\uFF0C\u8BBE\u4E3A 0 \u5173\u95ED\u81EA\u52A8\u540C\u6B65",
+-          },
+-          manualSync: {
+-            name: "\u624B\u52A8\u540C\u6B65",
+-            description:
+-              "\u7ACB\u5373\u6267\u884C\u4E00\u6B21\u540C\u6B65\u64CD\u4F5C\u3002\u300C\u6D4B\u8BD5\u540C\u6B65\u300D\u4EC5\u540C\u6B65\u622A\u6B62\u65F6\u95F4\u6700\u65B0\u7684 5 \u6761\u771F\u5B9E\u4EFB\u52A1\uFF0C\u7528\u4E8E\u8C03\u8BD5\u3002",
+-          },
+-          syncNow: {
+-            button: "\u7ACB\u5373\u540C\u6B65",
+-            confirmTitle: "\u7ACB\u5373\u540C\u6B65",
+-            confirmMessage: `\u5373\u5C06\u6267\u884C\u5168\u91CF\u53CC\u5411\u540C\u6B65\uFF1A
+-
+-\u2022 Obsidian \u2192 \u98DE\u4E66\uFF1A\u63A8\u9001\u6240\u6709\u672A\u540C\u6B65\u7684\u672C\u5730\u4EFB\u52A1
+-\u2022 \u98DE\u4E66 \u2192 Obsidian\uFF1A\u62C9\u53D6\u6240\u6709\u672A\u540C\u6B65\u7684\u8FDC\u7A0B\u4EFB\u52A1
+-\u2022 \u5DF2\u540C\u6B65\u7684\u4EFB\u52A1\u5C06\u6839\u636E\u53D8\u66F4\u60C5\u51B5\u8FDB\u884C\u66F4\u65B0
+-\u2022 \u51B2\u7A81\u4EFB\u52A1\u5C06\u6309\u7167\u5F53\u524D\u51B2\u7A81\u7B56\u7565\u5904\u7406
+-
+-\u8BF7\u786E\u4FDD\u5DF2\u6B63\u786E\u914D\u7F6E\u540C\u6B65\u53C2\u6570\u3002`,
+-            confirmText: "\u5F00\u59CB\u540C\u6B65",
+-            cancelText: "\u53D6\u6D88",
+-          },
+-          testSync: {
+-            button: "\u6D4B\u8BD5\u540C\u6B65",
+-            tooltip:
+-              "\u53CC\u5411\u540C\u6B65\u622A\u6B62\u65F6\u95F4\u6700\u65B0\u7684 5 \u6761\u771F\u5B9E\u4EFB\u52A1\uFF0C\u7528\u4E8E\u8C03\u8BD5",
+-            confirmTitle: "\u6D4B\u8BD5\u540C\u6B65",
+-            confirmMessage: `\u5373\u5C06\u6267\u884C\u6D4B\u8BD5\u540C\u6B65\uFF08\u9650 5 \u6761\u4EFB\u52A1\uFF09\uFF1A
+-
+-\u2022 \u4EC5\u540C\u6B65\u622A\u6B62\u65F6\u95F4\u6700\u65B0\u7684 5 \u6761\u771F\u5B9E\u4EFB\u52A1
+-\u2022 \u53CC\u5411\u540C\u6B65\uFF1AObsidian \u2194 \u98DE\u4E66
+-\u2022 \u4E0D\u4F1A\u5F71\u54CD\u5DF2\u540C\u6B65\u7684\u4EFB\u52A1
+-
+-\u786E\u5B9A\u7EE7\u7EED\uFF1F`,
+-            confirmText: "\u5F00\u59CB\u6D4B\u8BD5",
+-            cancelText: "\u53D6\u6D88",
+-            complete: "\u6D4B\u8BD5\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-            completeWithErrors:
+-              "\u6D4B\u8BD5\u540C\u6B65\u6709\u9519\u8BEF: {{summary}}",
+-            error: "\u6D4B\u8BD5\u540C\u6B65\u51FA\u9519: {{error}}",
+-          },
+-          disclaimer: {
+-            title:
+-              "\u540C\u6B65\u529F\u80FD\u6B63\u5728\u5F00\u53D1\u5B8C\u5584\u4E2D",
+-            warning:
+-              "\u8BE5\u529F\u80FD\u53EF\u80FD\u5B58\u5728\u672A\u77E5\u7684\u7A33\u5B9A\u6027\u95EE\u9898\uFF0C\u4F7F\u7528\u524D\u8BF7\u52A1\u5FC5\u5907\u4EFD\u60A8\u7684\u7B14\u8BB0\u5E93\uFF0C\u4EE5\u514D\u9020\u6210\u6570\u636E\u4E22\u5931\u3002",
+-            backupReminder:
+-              "\u6570\u636E\u65E0\u4EF7\uFF0C\u5907\u4EFD\u4E3A\u5148\u3002",
+-          },
+-          statusHint: {
+-            fetchFirst:
+-              "\u2191 \u8BF7\u5148\u70B9\u51FB\u4E0A\u65B9\u300C\u83B7\u53D6\u4EFB\u52A1\u6E05\u5355\u300D\u6309\u94AE\u83B7\u53D6\u6E05\u5355\u5217\u8868\uFF0C\u7136\u540E\u9009\u62E9\u540C\u6B65\u76EE\u6807\u6E05\u5355\u3002",
+-            notSelected:
+-              "\u26A0 \u672A\u9009\u62E9\u4EFB\u52A1\u6E05\u5355\uFF0C\u65E0\u6CD5\u6267\u884C\u4EFB\u52A1\u540C\u6B65\u529F\u80FD\u3002\u8BF7\u5728\u4E0B\u65B9\u9009\u62E9\u4E00\u4E2A\u4EFB\u52A1\u6E05\u5355\u4F5C\u4E3A\u540C\u6B65\u76EE\u6807\u3002",
+-            selected:
+-              "\u2713 \u5DF2\u9009\u62E9\u4EFB\u52A1\u6E05\u5355\uFF0C\u53EF\u4EE5\u6267\u884C\u4EFB\u52A1\u540C\u6B65\u529F\u80FD\u3002\u9009\u62E9\u4EFB\u52A1\u6E05\u5355\u300C",
+-            suffix: "\u300D\u4F5C\u4E3A\u540C\u6B65\u76EE\u6807\u3002",
+-            listTitle:
+-              "\u98DE\u4E66\u4EFB\u52A1\u6E05\u5355\u5217\u8868 ({{count}} \u4E2A)",
+-          },
+-          taskListCards: {
+-            creator: "\u521B\u5EFA\u8005: {{id}}",
+-            members: "\u6210\u5458: {{count}} \u4EBA",
+-            deselect: "\u53D6\u6D88\u9009\u62E9",
+-            select: "\u9009\u62E9",
+-            testWrite: "\u6D4B\u8BD5\u5199\u5165",
+-            testWriteTitle:
+-              "\u5411\u8BE5\u6E05\u5355\u5199\u5165 5 \u6761\u865A\u62DF\u4EFB\u52A1\uFF0C\u4EC5\u9A8C\u8BC1 API \u8FDE\u901A\u6027",
+-            clearTasks: "\u6E05\u9664\u4EFB\u52A1",
+-            clearTasksTitle:
+-              "\u5220\u9664\u8BE5\u6E05\u5355\u4E2D\u7684\u6240\u6709\u98DE\u4E66\u4EFB\u52A1\uFF08\u4E0D\u53EF\u6062\u590D\uFF09",
+-            switchConfirm: {
+-              title: "\u5207\u6362\u4EFB\u52A1\u6E05\u5355",
+-              message: `\u26A0\uFE0F \u5207\u6362\u4EFB\u52A1\u6E05\u5355\u5C06\u89E6\u53D1\u5168\u91CF\u540C\u6B65
+-
+-\u4E3A\u65B9\u4FBF\u7BA1\u7406\uFF0CObsidian \u4E2D\u7684\u4EFB\u52A1\u4EC5\u4F1A\u540C\u6B65\u5230\u5F53\u524D\u9009\u4E2D\u7684\u76EE\u6807\u6E05\u5355\u4E2D\uFF0C
+-\u4E0D\u4F1A\u4E0E\u98DE\u4E66\u4E2D\u5176\u4ED6\u6E05\u5355\u7684\u4EFB\u52A1\u6DF7\u6DC6\u3002
+-
+-\u786E\u5B9A\u5207\u6362\u5230\u6E05\u5355\u300C{{name}}\u300D\u5417\uFF1F`,
+-              confirmText: "\u5207\u6362",
+-              cancelText: "\u53D6\u6D88",
+-            },
+-            clearConfirm: {
+-              title: "\u6E05\u9664\u4EFB\u52A1",
+-              message: `\u786E\u5B9A\u8981\u6E05\u9664\u6E05\u5355\u300C{{name}}\u300D\u4E2D\u7684\u6240\u6709\u4EFB\u52A1\u5417\uFF1F
+-
+-\u6B64\u64CD\u4F5C\u5C06\u5220\u9664\u8BE5\u6E05\u5355\u4E0B\u7684\u6240\u6709\u98DE\u4E66\u4EFB\u52A1\uFF0C\u4E0D\u53EF\u6062\u590D\uFF01`,
+-              confirmText: "\u6E05\u9664",
+-              cancelText: "\u53D6\u6D88",
+-            },
+-            deselectNotice:
+-              "\u4EFB\u52A1\u6E05\u5355\u5DF2\u53D6\u6D88\u9009\u62E9\uFF0C\u540C\u6B65\u5DF2\u6682\u505C",
+-            switchConfirmTitle: "\u5207\u6362\u4EFB\u52A1\u6E05\u5355",
+-            switchConfirmMessage:
+-              "\u5207\u6362\u5C06\u89E6\u53D1\u5168\u91CF\u540C\u6B65\u3002\u786E\u8BA4\u5207\u6362\u5230 {{name}}\uFF1F",
+-            switchConfirmButton: "\u5207\u6362",
+-            switchNotice:
+-              "\u5DF2\u5207\u6362\u4EFB\u52A1\u6E05\u5355: {{name}}{{suffix}}",
+-            switchNoticeFullSync:
+-              "\uFF08\u5C06\u6267\u884C\u5168\u91CF\u540C\u6B65\uFF09",
+-            clearConfirmTitle: "\u6E05\u9664\u4EFB\u52A1",
+-            clearConfirmMessage:
+-              "\u786E\u5B9A\u8981\u5220\u9664 {{name}} \u4E2D\u7684\u6240\u6709\u4EFB\u52A1\u5417\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\uFF01",
+-            clearConfirmButton: "\u5168\u90E8\u6E05\u9664",
+-          },
+-          account: {
+-            name: "\u98DE\u4E66\u8D26\u53F7",
+-            connected: "\u5DF2\u8FDE\u63A5",
+-            disconnected: "\u672A\u8FDE\u63A5",
+-            reconnect: "\u91CD\u65B0\u6388\u6743",
+-            connect: "\u8FDE\u63A5\u98DE\u4E66\u8D26\u53F7",
+-          },
+-          oauth: {
+-            appId: {
+-              label: "App ID",
+-              description:
+-                "\u98DE\u4E66\u5F00\u653E\u5E73\u53F0\u5E94\u7528\u7684 App ID",
+-            },
+-            appSecret: {
+-              label: "App Secret",
+-              description:
+-                "\u98DE\u4E66\u5F00\u653E\u5E73\u53F0\u5E94\u7528\u7684 App Secret\uFF0C\u7528\u4E8E\u5237\u65B0\u4EE4\u724C",
+-            },
+-            redirectUri: {
+-              label: "\u91CD\u5B9A\u5411 URL",
+-              description:
+-                "OAuth \u6388\u6743\u5B8C\u6210\u540E\u7684\u56DE\u8C03\u5730\u5740",
+-            },
+-            authCode: {
+-              label: "\u6388\u6743\u7801",
+-              description:
+-                "\u4ECE\u6D4F\u89C8\u5668\u56DE\u8C03 URL \u4E2D\u590D\u5236 code \u53C2\u6570\u503C\u5E76\u7C98\u8D34\uFF0C\u7136\u540E\u70B9\u51FB\u83B7\u53D6\u4EE4\u724C",
+-              placeholder: "\u7C98\u8D34\u6388\u6743\u7801...",
+-            },
+-            getToken: "\u83B7\u53D6\u4EE4\u724C",
+-            invalidCode:
+-              "\u8BF7\u5148\u8F93\u5165\u6709\u6548\u7684\u6388\u6743\u7801",
+-            authorizedUser: { label: "\u5DF2\u6388\u6743\u7528\u6237" },
+-            testConnection:
+-              "\u6D4B\u8BD5\u8FDE\u63A5\uFF0C\u83B7\u53D6\u7528\u6237\u4FE1\u606F",
+-            accessToken: {
+-              label: "Access Token",
+-              description:
+-                "\u8BF7\u6CE8\u610F\u4FDD\u5BC6\uFF0C\u4E0D\u8981\u5206\u4EAB\u7ED9\u4ED6\u4EBA",
+-              copyTooltip: "\u590D\u5236\u5B8C\u6574 Token",
+-              copied: "\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F",
+-            },
+-            tokenStatus: {
+-              label: "\u4EE4\u724C\u72B6\u6001",
+-              expired:
+-                "\u4EE4\u724C\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-              expiresAt: "\u8FC7\u671F\u65F6\u95F4: {{time}} ({{remaining}})",
+-              expiredTooltip: "\u5DF2\u8FC7\u671F",
+-              validTooltip: "\u6709\u6548",
+-              valid: "\u6709\u6548",
+-            },
+-            refresh: "\u5237\u65B0",
+-            reauthorizeTooltip: "\u91CD\u65B0\u6388\u6743",
+-            refreshTokenTooltip: "\u5C1D\u8BD5\u5237\u65B0\u4EE4\u724C",
+-            refreshTokenStatus: {
+-              label: "Refresh \u4EE4\u724C\u72B6\u6001",
+-              expired:
+-                "Refresh \u4EE4\u724C\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-              expiresAt: "\u8FC7\u671F\u65F6\u95F4: {{time}} ({{remaining}})",
+-              unknownExpiry:
+-                "\u8FC7\u671F\u65F6\u95F4\u672A\u77E5\uFF08\u91CD\u65B0\u6388\u6743\u540E\u53EF\u663E\u793A\uFF09",
+-              unknownTooltip: "\u65F6\u95F4\u672A\u77E5",
+-              valid: "\u8FC7\u671F\u65F6\u95F4: {{time}} ({{remaining}})",
+-              unknown: "\u672A\u77E5",
+-            },
+-            revokeAuth: {
+-              label: "\u53D6\u6D88\u6388\u6743",
+-              description:
+-                "\u6E05\u9664\u5DF2\u4FDD\u5B58\u7684\u98DE\u4E66\u6388\u6743\u4FE1\u606F",
+-              button: "\u53D6\u6D88\u6388\u6743",
+-              revoked: "\u5DF2\u53D6\u6D88\u98DE\u4E66\u6388\u6743",
+-            },
+-            invalidCodeNotice:
+-              "\u8BF7\u8F93\u5165\u6709\u6548\u7684\u6388\u6743\u7801",
+-            testConnectionTooltip:
+-              "\u6D4B\u8BD5\u8FDE\u63A5\uFF0C\u83B7\u53D6\u7528\u6237\u4FE1\u606F",
+-            copyTokenTooltip: "\u590D\u5236\u5B8C\u6574 token",
+-            copiedNotice: "\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F",
+-            reauthorize: "\u91CD\u65B0\u6388\u6743",
+-            tryRefreshToken: "\u5C1D\u8BD5\u5237\u65B0 token",
+-            resetAuth: {
+-              label: "\u64A4\u9500\u6388\u6743",
+-              description:
+-                "\u6E05\u9664\u4FDD\u5B58\u7684\u98DE\u4E66\u6388\u6743\u4FE1\u606F",
+-              button: "\u64A4\u9500\u6388\u6743",
+-              notice: "\u98DE\u4E66\u6388\u6743\u5DF2\u64A4\u9500",
+-            },
+-            pleaseConfigureAppId: "\u8BF7\u5148\u914D\u7F6E App ID",
+-            desktopOnly:
+-              "OAuth \u6388\u6743\u4EC5\u652F\u6301\u684C\u9762\u7AEF\uFF0C\u8BF7\u5728\u684C\u9762\u7AEF\u5B8C\u6210\u914D\u7F6E\u540E\u540C\u6B65\u4F7F\u7528",
+-            completeAuthInBrowser:
+-              "\u5728\u6D4F\u89C8\u5668\u4E2D\u5B8C\u6210\u98DE\u4E66\u6388\u6743\uFF0C\u7136\u540E\u4ECE\u56DE\u8C03 URL \u590D\u5236\u6388\u6743\u7801\u5E76\u7C98\u8D34\u5230\u6B64\u5904",
+-            exchangingCode: "\u6B63\u5728\u4EA4\u6362\u6388\u6743\u7801...",
+-            pleaseConfigureAppIdAndSecret:
+-              "\u8BF7\u5148\u914D\u7F6E\u98DE\u4E66 App ID \u548C App Secret",
+-            apiMissingAccessToken:
+-              "\u98DE\u4E66 API \u54CD\u5E94\u683C\u5F0F\u9519\u8BEF: \u7F3A\u5C11 access_token",
+-            authSuccess: "\u98DE\u4E66\u6388\u6743\u6210\u529F\uFF01",
+-            codeExpired:
+-              "\u6388\u6743\u7801\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            authFailed: "\u6388\u6743\u5931\u8D25: {{error}}",
+-            tokenRefreshing: "\u6B63\u5728\u5237\u65B0 token...",
+-            noRefreshToken:
+-              "\u6CA1\u6709\u5237\u65B0 token\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            tokenRefreshSuccess: "Token \u5237\u65B0\u6210\u529F\uFF01",
+-            tokenRefreshFailed: "\u5237\u65B0\u5931\u8D25: {{error}}",
+-          },
+-          pushFilter: {
+-            groupTitle: "\u63A8\u9001\u8FC7\u6EE4",
+-            enabled: {
+-              name: "\u542F\u7528\u63A8\u9001\u8FC7\u6EE4",
+-              description:
+-                "\u5F00\u542F\u540E\uFF0C\u4EC5\u7B26\u5408\u6761\u4EF6\u7684\u65B0\u4EFB\u52A1\u4F1A\u63A8\u9001\u5230\u98DE\u4E66\uFF0C\u5DF2\u540C\u6B65\u4EFB\u52A1\u7684\u4EFB\u4F55\u53D8\u66F4\u4ECD\u4F1A\u540C\u6B65",
+-            },
+-            completionStatus: {
+-              name: "\u5B8C\u6210\u72B6\u6001\u8FC7\u6EE4",
+-              description:
+-                "\u9009\u62E9\u63A8\u9001\u54EA\u4E9B\u4EFB\u52A1\uFF0C\u5DF2\u540C\u6B65\u4EFB\u52A1\u4E0D\u53D7\u5F71\u54CD",
+-              options: {
+-                all: "\u5168\u90E8\u4EFB\u52A1",
+-                incompleteOnly: "\u4EC5\u672A\u5B8C\u6210\u4EFB\u52A1",
+-              },
+-            },
+-            dateFilter: {
+-              name: "\u65E5\u671F\u8FC7\u6EE4",
+-              description:
+-                "\u4EC5\u63A8\u9001\u6307\u5B9A\u65E5\u671F\u4E4B\u540E\u7684\u4EFB\u52A1\uFF0C\u4EFB\u52A1\u4EFB\u4E00\u65E5\u671F\u5B57\u6BB5\u5339\u914D\u5373\u53EF",
+-              all: "\u5168\u90E8",
+-              lastWeek: "\u8FD1\u4E00\u5468",
+-              lastMonth: "\u8FD11\u6708",
+-              last3Months: "\u8FD13\u6708",
+-              lastHalfYear: "\u8FD1\u534A\u5E74",
+-              lastYear: "\u8FD11\u5E74",
+-              last6Months: "\u6700\u8FD1 6 \u4E2A\u6708",
+-            },
+-            pathFilter: {
+-              name: "\u8DEF\u5F84\u8FC7\u6EE4",
+-              description:
+-                "\u6309\u6587\u4EF6\u8DEF\u5F84\u8FC7\u6EE4\uFF0C\u6BCF\u884C\u4E00\u4E2A\u8DEF\u5F84\uFF0C\u6587\u4EF6\u5939\u4EE5 / \u7ED3\u5C3E",
+-              placeholder: `\u6BCF\u884C\u4E00\u4E2A\u8DEF\u5F84\uFF0C\u5982\uFF1A
+-projects/
+-Daily/Tasks.md`,
+-            },
+-          },
+-          notices: {
+-            cancelled:
+-              "\u5DF2\u53D6\u6D88\u4EFB\u52A1\u6E05\u5355\u9009\u62E9\uFF0C\u540C\u6B65\u529F\u80FD\u5DF2\u6682\u505C\u3002",
+-            switched:
+-              "\u5DF2\u5207\u6362\u4EFB\u52A1\u6E05\u5355\uFF1A{{name}}{{suffix}}",
+-            fullSyncHint:
+-              "\uFF08\u5C06\u6267\u884C\u5168\u91CF\u540C\u6B65\uFF09",
+-            needAppId: "\u8BF7\u5148\u914D\u7F6E App ID",
+-            browserAuth:
+-              "\u8BF7\u5728\u6D4F\u89C8\u5668\u4E2D\u5B8C\u6210\u98DE\u4E66\u6388\u6743\uFF0C\u7136\u540E\u4ECE\u56DE\u8C03 URL \u4E2D\u590D\u5236\u6388\u6743\u7801",
+-            exchangingCode: "\u6B63\u5728\u4EA4\u6362\u6388\u6743\u7801...",
+-            needAppCredentials:
+-              "\u8BF7\u5148\u914D\u7F6E App ID \u548C App Secret",
+-            feishuApiError:
+-              "\u98DE\u4E66 API \u54CD\u5E94\u683C\u5F0F\u9519\u8BEF\uFF1A\u7F3A\u5C11 access_token",
+-            authSuccess: "\u98DE\u4E66\u6388\u6743\u6210\u529F\uFF01",
+-            codeExpired:
+-              "\u6388\u6743\u7801\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u70B9\u51FB\u6388\u6743\u6309\u94AE\uFF08\u6388\u6743\u7801\u6709\u6548\u671F\u7EA6 5 \u5206\u949F\uFF09",
+-            authFailed: "\u6388\u6743\u5931\u8D25: {{error}}",
+-            refreshingToken: "\u6B63\u5728\u5237\u65B0\u4EE4\u724C...",
+-            noRefreshToken:
+-              "\u6CA1\u6709\u53EF\u7528\u7684\u5237\u65B0\u4EE4\u724C\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            tokenRefreshed: "\u4EE4\u724C\u5237\u65B0\u6210\u529F\uFF01",
+-            refreshFailed:
+-              "\u5237\u65B0\u5931\u8D25: {{error}}\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            notAuthorized:
+-              "\u672A\u6388\u6743\uFF1A\u8BF7\u5148\u5B8C\u6210\u98DE\u4E66\u6388\u6743",
+-            unknown: "\u672A\u77E5",
+-            connecting: "\u6B63\u5728\u6D4B\u8BD5\u98DE\u4E66\u8FDE\u63A5...",
+-            connectionSuccess:
+-              "\u2705 \u98DE\u4E66\u8FDE\u63A5\u6D4B\u8BD5\u6210\u529F",
+-            userInfo: "\u7528\u6237\u4FE1\u606F:",
+-            userName: "  \u540D\u79F0: {{name}}",
+-            userEnName: "  \u82F1\u6587\u540D: {{name}}",
+-            userId: "  \u7528\u6237ID: {{id}}",
+-            userOpenId: "  OpenID: {{id}}",
+-            userEmail: "  \u90AE\u7BB1: {{email}}",
+-            tokenStatus: "\u4EE4\u724C\u72B6\u6001:",
+-            expiryTime: "  \u8FC7\u671F\u65F6\u95F4: {{time}}",
+-            tokenStatusLine: "  \u72B6\u6001: {{status}}",
+-            expired: "\u5DF2\u8FC7\u671F",
+-            valid: "\u6709\u6548",
+-            authorizedLists: "\u5DF2\u6388\u6743\u6E05\u5355: {{count}} \u4E2A",
+-            currentList: "\u5F53\u524D\u6E05\u5355: {{name}}",
+-            connectionFailed:
+-              "\u274C \u98DE\u4E66\u8FDE\u63A5\u6D4B\u8BD5\u5931\u8D25",
+-            errorInfo: "\u9519\u8BEF\u4FE1\u606F: {{message}}",
+-            errorCode: "\u9519\u8BEF\u7801: {{code}}",
+-            tokenExpiryHint:
+-              "\u53EF\u80FD\u539F\u56E0: Access Token \u65E0\u6548\u6216\u5DF2\u8FC7\u671F",
+-            reAuthSuggestion:
+-              "\u5EFA\u8BAE: \u8BF7\u91CD\u65B0\u6388\u6743\u83B7\u53D6\u65B0\u7684\u4EE4\u724C",
+-            permissionIssue:
+-              "\u53EF\u80FD\u539F\u56E0: \u6743\u9650\u4E0D\u8DB3\u6216\u5E94\u7528\u672A\u901A\u8FC7\u5BA1\u6838",
+-            permissionSuggestion:
+-              "\u5EFA\u8BAE: \u68C0\u67E5\u5E94\u7528\u6743\u9650\u914D\u7F6E\u548C\u5E94\u7528\u5BA1\u6838\u72B6\u6001",
+-            networkIssue:
+-              "\u53EF\u80FD\u539F\u56E0: \u7F51\u7EDC\u8FDE\u63A5\u95EE\u9898",
+-            networkSuggestion:
+-              "\u5EFA\u8BAE: \u68C0\u67E5\u7F51\u7EDC\u8FDE\u63A5\u6216\u9632\u706B\u5899\u8BBE\u7F6E",
+-            pleaseAuth:
+-              "\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u5B8C\u6210\u98DE\u4E66\u6388\u6743",
+-            selectTaskList:
+-              "\u8BF7\u5148\u9009\u62E9\u4E00\u4E2A\u98DE\u4E66\u4EFB\u52A1\u6E05\u5355\u4F5C\u4E3A\u540C\u6B65\u76EE\u6807",
+-            authExpiredForSync:
+-              "\u98DE\u4E66\u6388\u6743\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            pushedCount: "\u63A8\u9001 {{count}} \u4E2A",
+-            pulledCount: "\u62C9\u53D6 {{count}} \u4E2A",
+-            pushConnector: "\uFF0C",
+-            noChange: "\u65E0\u53D8\u66F4",
+-            testSyncCompleteTitle:
+-              "\u6D4B\u8BD5\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-            testSyncComplete:
+-              "\u6D4B\u8BD5\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-            testSyncError: "\u6D4B\u8BD5\u540C\u6B65\u51FA\u9519: {{error}}",
+-            fetching:
+-              "\u6B63\u5728\u83B7\u53D6\u98DE\u4E66\u4EFB\u52A1\u6E05\u5355...",
+-            noTaskLists:
+-              "\u672A\u627E\u5230\u4EFB\u52A1\u6E05\u5355\uFF0C\u8BF7\u5148\u5728\u98DE\u4E66\u4E2D\u521B\u5EFA\u81F3\u5C11\u4E00\u4E2A\u4EFB\u52A1\u6E05\u5355\uFF0C\u7136\u540E\u91CD\u65B0\u83B7\u53D6",
+-            fetchSuccess:
+-              "\u6210\u529F\u83B7\u53D6 {{count}} \u4E2A\u4EFB\u52A1\u6E05\u5355",
+-            authExpired:
+-              "\u8BA4\u8BC1\u5931\u8D25\uFF1AAccess Token \u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-            networkError:
+-              "\u7F51\u7EDC\u9519\u8BEF\uFF1A\u8BF7\u68C0\u67E5\u7F51\u7EDC\u8FDE\u63A5",
+-            fetchFailed:
+-              "\u83B7\u53D6\u4EFB\u52A1\u6E05\u5355\u5931\u8D25: {{error}}",
+-            testWriteConfirmTitle: "\u6D4B\u8BD5\u5199\u5165",
+-            testWriteConfirmMessage: `\u5C06\u5411\u6E05\u5355\u300C{{name}}\u300D\u4E2D\u521B\u5EFA 5 \u4E2A\u6D4B\u8BD5\u4EFB\u52A1\uFF0C
+-\u7528\u4E8E\u9A8C\u8BC1\u540C\u6B65\u529F\u80FD\u662F\u5426\u6B63\u5E38\u3002
+-
+-\u786E\u5B9A\u7EE7\u7EED\uFF1F`,
+-            testWriteConfirmOk: "\u5F00\u59CB\u5199\u5165",
+-            testWriteCancel: "\u53D6\u6D88",
+-            testWriteTo:
+-              "\u6B63\u5728\u5411\u300C{{name}}\u300D\u521B\u5EFA\u865A\u62DF\u4EFB\u52A1...",
+-            virtualTaskSummary:
+-              "\u865A\u62DF\u4EFB\u52A1 {{index}}/{{total}} - {{date}}",
+-            virtualTaskDesc:
+-              "\u7531 Wunderland Calendar \u63D2\u4EF6\u521B\u5EFA\u7684\u8FDE\u901A\u6027\u6D4B\u8BD5\u4EFB\u52A1\uFF0C\u53EF\u5B89\u5168\u5220\u9664\u3002",
+-            testWriteProgress:
+-              "\u5DF2\u521B\u5EFA {{created}}/5 \u4E2A\u6D4B\u8BD5\u4EFB\u52A1...",
+-            testWriteComplete:
+-              "\u6D4B\u8BD5\u5199\u5165\u5B8C\u6210: \u6210\u529F {{created}} \u4E2A",
+-            testWriteFailedCount: "\uFF0C\u5931\u8D25 {{count}} \u4E2A",
+-            testWriteListInfo: `
+-\u6E05\u5355: {{name}}`,
+-            testWriteError: "\u6D4B\u8BD5\u5199\u5165\u5931\u8D25: {{error}}",
+-            clearingTasks:
+-              "\u6B63\u5728\u83B7\u53D6\u6E05\u5355\u300C{{name}}\u300D\u4E2D\u7684\u4EFB\u52A1...",
+-            noTasksInList:
+-              "\u6E05\u5355\u300C{{name}}\u300D\u4E2D\u6CA1\u6709\u4EFB\u52A1",
+-            clearingTasksFound:
+-              "\u627E\u5230 {{count}} \u4E2A\u4EFB\u52A1\uFF0C\u6B63\u5728\u5220\u9664...",
+-            clearingProgress:
+-              "\u5DF2\u5220\u9664 {{current}}/{{total}} \u4E2A\u4EFB\u52A1...",
+-            clearComplete:
+-              "\u6E05\u9664\u5B8C\u6210: \u5220\u9664 {{deleted}} \u4E2A",
+-            clearFailedCount: "\uFF0C\u5931\u8D25 {{count}} \u4E2A",
+-            clearError: "\u6E05\u9664\u4EFB\u52A1\u5931\u8D25: {{error}}",
+-            getUserInfoFailed:
+-              "\u83B7\u53D6\u7528\u6237\u4FE1\u606F\u5931\u8D25",
+-            authRequired:
+-              "\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u5B8C\u6210\u98DE\u4E66\u6388\u6743",
+-            configRequired:
+-              "\u8BF7\u5148\u914D\u7F6E\u98DE\u4E66 App ID \u548C App Secret",
+-            fetchingTaskLists:
+-              "\u6B63\u5728\u83B7\u53D6\u4EFB\u52A1\u6E05\u5355...",
+-            taskListsFetched:
+-              "\u5DF2\u83B7\u53D6 {{count}} \u4E2A\u4EFB\u52A1\u6E05\u5355",
+-            authFailed401:
+-              "\u6388\u6743\u5931\u8D25 (401)\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-          },
+-          connectionTest: {
+-            unauthorized:
+-              "\u672A\u6388\u6743: \u8BF7\u5148\u5B8C\u6210\u98DE\u4E66\u6388\u6743",
+-            expireUnknown: "\u672A\u77E5",
+-            testing: "\u6B63\u5728\u6D4B\u8BD5\u98DE\u4E66\u8FDE\u63A5...",
+-            success: "\u2705 \u98DE\u4E66\u8FDE\u63A5\u6D4B\u8BD5\u6210\u529F",
+-            userInfo: "\u7528\u6237\u4FE1\u606F:",
+-            userName: "  \u59D3\u540D: {{name}}",
+-            userEnName: "  \u82F1\u6587\u540D: {{name}}",
+-            userId: "  \u7528\u6237 ID: {{id}}",
+-            email: "  \u90AE\u7BB1: {{email}}",
+-            tokenInfo: "Token \u72B6\u6001:",
+-            expireTime: "  \u8FC7\u671F\u65F6\u95F4: {{time}}",
+-            tokenExpired: "\u5DF2\u8FC7\u671F",
+-            tokenValid: "\u6709\u6548",
+-            authorizedLists: "\u5DF2\u6388\u6743\u6E05\u5355: {{count}}",
+-            currentList: "\u5F53\u524D\u6E05\u5355: {{name}}",
+-            failed: "\u274C \u98DE\u4E66\u8FDE\u63A5\u6D4B\u8BD5\u5931\u8D25",
+-            errorInfo: "\u9519\u8BEF\u4FE1\u606F: {{message}}",
+-            errorCode: "\u9519\u8BEF\u7801: {{code}}",
+-            tokenExpiredStatus: "\u4EE4\u724C\u72B6\u6001: {{status}}",
+-            possible401:
+-              "\u53EF\u80FD\u539F\u56E0: Token \u65E0\u6548\u6216\u5DF2\u8FC7\u671F",
+-            possible403: "\u53EF\u80FD\u539F\u56E0: \u6743\u9650\u4E0D\u8DB3",
+-            possibleNetwork:
+-              "\u53EF\u80FD\u539F\u56E0: \u7F51\u7EDC\u8FDE\u63A5\u95EE\u9898",
+-            authExpired:
+-              "\u98DE\u4E66\u6388\u6743\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-          },
+-          groupTitles: { pushFilter: "\u63A8\u9001\u8FC7\u6EE4" },
+-          testWrite: {
+-            confirmMessage:
+-              "\u5199\u5165 5 \u6761\u6D4B\u8BD5\u4EFB\u52A1\u4EE5\u6D4B\u8BD5 API \u8FDE\u63A5\uFF1F",
+-            confirmButton: "\u5199\u5165\u6D4B\u8BD5\u4EFB\u52A1",
+-            creating: "\u6B63\u5728\u521B\u5EFA\u6D4B\u8BD5\u4EFB\u52A1...",
+-            virtualTaskTitle: "\u6D4B\u8BD5\u4EFB\u52A1 {{index}}",
+-            virtualTaskDesc:
+-              "\u81EA\u52A8\u751F\u6210\u7684\u6D4B\u8BD5\u4EFB\u52A1 {{index}}\uFF0C\u7528\u4E8E API \u6D4B\u8BD5",
+-            progress: "\u521B\u5EFA\u4E2D {{current}}/{{total}}",
+-            resultFailed:
+-              "\u6D4B\u8BD5\u5199\u5165\u5931\u8D25: {{count}}/{{total}}",
+-            result:
+-              "\u6D4B\u8BD5\u5199\u5165\u5B8C\u6210: \u6210\u529F {{success}}/{{total}}",
+-            listLabel: "\u4EFB\u52A1\u6E05\u5355: {{name}} (ID: {{id}})",
+-            failed: "\u6D4B\u8BD5\u5199\u5165\u51FA\u9519: {{error}}",
+-          },
+-          clearTasks: {
+-            fetching: "\u6B63\u5728\u83B7\u53D6\u4EFB\u52A1\u6E05\u5355...",
+-            empty:
+-              "\u4EFB\u52A1\u6E05\u5355\u4E3A\u7A7A\uFF0C\u65E0\u9700\u6E05\u9664",
+-            deleting: "\u6B63\u5728\u5220\u9664\u4EFB\u52A1...",
+-            progress: "\u5220\u9664\u4E2D {{current}}/{{total}}",
+-            resultFailed: "\u5220\u9664\u5931\u8D25: {{count}}/{{total}}",
+-            result: "\u5DF2\u5220\u9664 {{count}} \u4E2A\u4EFB\u52A1",
+-            failed: "\u6E05\u9664\u4EFB\u52A1\u51FA\u9519: {{error}}",
+-          },
+-        },
+       },
+       modals: {
+         dateTimePicker: {
+@@ -15638,7 +14710,6 @@ Daily/Tasks.md`,
+         },
+         more: { ariaLabel: "\u66F4\u591A\u64CD\u4F5C" },
+         settingsButton: { ariaLabel: "\u63D2\u4EF6\u8BBE\u7F6E" },
+-        syncButton: { defaultTitle: "\u98DE\u4E66\u540C\u6B65" },
+         tagFilter: {
+           ariaLabel: "\u6807\u7B7E\u7B5B\u9009",
+           header: "\u7B5B\u9009\u6807\u7B7E",
+@@ -15768,40 +14839,10 @@ Daily/Tasks.md`,
+           "\u5DF2\u521B\u5EFA Daily Note \u5E76\u6DFB\u52A0\u4EFB\u52A1",
+         createFailed: "\u521B\u5EFA Daily Note \u5931\u8D25: {{error}}",
+       },
+-      sync: {
+-        feishuAuthRenewed:
+-          "\u98DE\u4E66\u6388\u6743\u5DF2\u81EA\u52A8\u7EED\u671F",
+-      },
+       commands: {
+         openCalendarView: "\u6253\u5F00\u65E5\u5386\u89C6\u56FE",
+         openTaskView: "\u6253\u5F00\u4EFB\u52A1\u89C6\u56FE",
+         openSidebarView: "\u6253\u5F00\u4FA7\u8FB9\u680F",
+-        feishuSync: "\u98DE\u4E66\u4EFB\u52A1\u53CC\u5411\u540C\u6B65",
+-        sync: {
+-          syncing: "\u{1F504} \u540C\u6B65\u4E2D...",
+-          syncingFeishu:
+-            "\u{1F504} \u6B63\u5728\u540C\u6B65\u98DE\u4E66\u4EFB\u52A1...",
+-          stopSync: "\u505C\u6B62\u540C\u6B65",
+-          stopped: "\u5DF2\u505C\u6B62",
+-          authRequired:
+-            "\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u5B8C\u6210\u98DE\u4E66\u6388\u6743",
+-          configRequired:
+-            "\u8BF7\u5148\u914D\u7F6E\u98DE\u4E66 App ID \u548C App Secret",
+-          authExpired:
+-            "\u98DE\u4E66\u6388\u6743\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u6388\u6743",
+-          syncFailed: "\u274C \u540C\u6B65\u5931\u8D25",
+-          syncSuccess: "\u2705 \u5DF2\u540C\u6B65",
+-          pushed: "\u63A8\u9001",
+-          pulled: "\u62C9\u53D6",
+-          conflicted: "\u51B2\u7A81",
+-          skipped: "\u8DF3\u8FC7",
+-          noChange: "\u65E0\u53D8\u66F4",
+-          autoSyncComplete: "\u81EA\u52A8\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-          syncComplete: "\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-          syncError: "\u540C\u6B65\u51FA\u9519: {{error}}",
+-          feishuSyncComplete:
+-            "\u98DE\u4E66\u540C\u6B65\u5B8C\u6210: {{summary}}",
+-        },
+       },
+       views: {
+         yearView: {
+@@ -31471,14 +30512,7 @@ function cg(t, e, n) {
+   );
+ }
+ ae();
+-function J1(plugin) {
+-  plugin.addCommand({
+-    id: "feishu-sync-tasks",
+-    name: p.t("commands.feishuSync"),
+-    callback: async () => {
+-      await _r(plugin);
+-    },
+-  });
++function registerRefreshTasksCommand(plugin) {
+   plugin.addCommand({
+     id: "refresh-tasks",
+     name: p.t("toolbar.refresh.refreshTask"),
+@@ -44398,7 +43432,6 @@ var Sm = class extends LL.PluginSettingTab {
+         p.t("settings.tabs.calendar"),
+         p.t("settings.tabs.views"),
+         p.t("settings.tabs.tasks"),
+-        p.t("settings.tabs.sync"),
+       ],
+       s = [];
+     a.forEach((o, l) => {
+@@ -44417,8 +43450,7 @@ var Sm = class extends LL.PluginSettingTab {
+     (this.renderGeneralTab(s[0], r),
+       this.renderCalendarTab(s[1], r),
+       this.renderViewsTab(s[2], r),
+-      this.renderTasksTab(s[3], r),
+-      this.renderSyncTab(s[4], r));
++      this.renderTasksTab(s[3], r));
+   }
+   getSettingDefinitions() {
+     let n = sB();
+@@ -44451,9 +43483,6 @@ var Sm = class extends LL.PluginSettingTab {
+       a("settings.tabs.tasks", "settings.tabs.tasksDesc", (s, r) =>
+         this.renderTasksTab(s, r),
+       ),
+-      a("settings.tabs.sync", "settings.tabs.syncDesc", (s, r) =>
+-        this.renderSyncTab(s, r),
+-      ),
+     ];
+   }
+   cfg(n, i) {
+@@ -44477,9 +43506,6 @@ var Sm = class extends LL.PluginSettingTab {
+   renderTasksTab(n, i) {
+     (new zg(this.cfg(n, i)).render(), new gm(this.cfg(n, i)).render());
+   }
+-  renderSyncTab(n, i) {
+-    new Wg(this.cfg(n, i)).render();
+-  }
+ };
+ pe();
+ Jt();
+@@ -45491,7 +44517,7 @@ function _L(t) {
+     }));
+ }
+ function IL(t) {
+-  (_L(t), J1(t));
++  (_L(t), registerRefreshTasksCommand(t));
+ }
+ pe();
+ an();
+@@ -47867,8 +46893,6 @@ var vB = 800,
+       this.initTimeout = null;
+       this.viewFiltersUnsubscribe = null;
+       this.viewFiltersSaveTimer = null;
+-      this.syncStatusText = "";
+-      this.lastSyncTime = "";
+     }
+     async onload() {
+       (await AR(),
+@@ -47902,15 +46926,13 @@ var vB = 800,
+         this.registerUIElements(),
+         IL(this),
+         this.addSettingTab(new Sm(this.app, this)),
+-        (this.syncManagerBridge = new cy(this)),
+-        this.syncManagerBridge.initialize(this.settings.syncConfiguration),
+         h1(),
+         this.app.workspace.onLayoutReady(() => {
+           Oc(this.app);
+         }));
+     }
+     onunload() {
+-      var n, i, a, s;
++      var i, a, s;
+       (this.initTimeout !== null &&
+         (window.clearTimeout(this.initTimeout), (this.initTimeout = null)),
+         this.viewFiltersUnsubscribe &&
+@@ -47919,7 +46941,6 @@ var vB = 800,
+           (window.clearTimeout(this.viewFiltersSaveTimer),
+           (this.viewFiltersSaveTimer = null),
+           this.settingsManager.saveSettings(this.settings)),
+-        (n = this.syncManagerBridge) == null || n.destroy(),
+         (i = this.dailyNoteIndex) == null || i.destroy(),
+         (a = this.themeManager) == null || a.destroy(),
+         (s = this.taskCache) == null || s.clear(),
+@@ -47933,10 +46954,6 @@ var vB = 800,
+           (await this.taskCache.updateSettings(
+             this.settings.globalTaskFilter,
+             this.settings.enabledTaskFormats,
+-          )),
+-        this.syncManagerBridge &&
+-          (await this.syncManagerBridge.updateConfiguration(
+-            this.settings.syncConfiguration,
+           )));
+     }
+     async activateView() {
+@@ -47953,48 +46970,6 @@ var vB = 800,
+     refreshCalendarViews() {
+       this.viewManager.refreshAllViews();
+     }
+-    setSyncStatus(n) {
+-      ((this.syncStatusText = n),
+-        (n.includes("\u2705") || n.includes("\u274C")) &&
+-          (this.lastSyncTime = new Date().toISOString()),
+-        C.info("StatusBar", "setSyncStatus: " + n),
+-        this.renderStatusBar());
+-    }
+-    clearSyncStatus() {
+-      ((this.syncStatusText = ""), this.renderStatusBar());
+-    }
+-    async loadLastSyncTime() {
+-      try {
+-        let n = ".feishu-sync-state.json";
+-        if (await this.app.vault.adapter.exists(n)) {
+-          let i = await this.app.vault.adapter.read(n),
+-            a = JSON.parse(i),
+-            r = Object.values(a)
+-              .map((o) => o.lastSyncAt || "")
+-              .filter((o) => o)
+-              .sort()
+-              .pop();
+-          r && (this.lastSyncTime = r);
+-        }
+-      } catch (n) {}
+-      this.renderStatusBar();
+-    }
+-    formatLastSync() {
+-      let n = (o) => String(o).padStart(2, "0");
+-      if (!this.lastSyncTime) return `\u2014 ${p.t("common.notSynced")}`;
+-      let i = new Date(this.lastSyncTime),
+-        a = new Date(),
+-        s = `${n(i.getHours())}:${n(i.getMinutes())}`;
+-      if (i.toDateString() === a.toDateString())
+-        return p.t("common.syncedAt", { time: s });
+-      let r = new Date(a);
+-      return (
+-        r.setDate(r.getDate() - 1),
+-        i.toDateString() === r.toDateString()
+-          ? p.t("common.syncedYesterdayAt", { time: s })
+-          : `${n(i.getMonth() + 1)}-${n(i.getDate())} ${s}`
+-      );
+-    }
+     scheduleTaskCacheInit() {
+       this.app.workspace.onLayoutReady(() => {
+         this.initTimeout = window.setTimeout(() => {
+@@ -48004,10 +46979,10 @@ var vB = 800,
+                 this.settings.globalTaskFilter,
+                 this.settings.enabledTaskFormats,
+               )
+-              .then(async () => {
++              .then(() => {
+                 (C.stats("Main", "Task cache initialized"),
+                   this.refreshCalendarViews(),
+-                  await this.loadLastSyncTime());
++                  this.renderStatusBar());
+               })
+               .catch((n) => {
+                 (C.error("Main", "Failed to initialize task cache:", n),
+@@ -48037,10 +47012,8 @@ var vB = 800,
+       if (!this.statusBarText || !this.taskCache) return;
+       let n = this.taskCache.getAllTasks(),
+         i = n.length,
+-        a = n.filter((o) => !o.completed).length,
+-        s = this.formatLastSync(),
+-        r = this.syncStatusText || p.t("common.ready");
+-      this.statusBarText.setText(` ${a}/${i} | ${s} | ${r}`);
++        a = n.filter((o) => !o.completed).length;
++      this.statusBarText.setText(` ${a}/${i}`);
+     }
+   };
+ /*! Bundled license information:

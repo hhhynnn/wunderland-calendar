@@ -1,7 +1,7 @@
 {
   "id": "wunderland-calendar",
   "name": "Wunderland Calendar",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.13.0",
   "description": "Plan and reschedule Markdown tasks in day, week, month, and year views. Organize tasks with tags and a filterable task list.",
   "author": "hhhynnn, Sugar",

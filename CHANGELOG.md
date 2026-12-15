@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Removes the sync settings, Feishu task sync command, and background synchronization. Previously imported tasks remain in their Markdown notes.
+
 ## 1.0.1
 
 - Keeps the month view scrollable when task rows grow and wraps the overflow label in narrow calendar cells.

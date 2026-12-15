@@ -6,7 +6,7 @@ import { format } from 'prettier';
 
 const upstream = new URL('../upstream/', import.meta.url);
 const dist = new URL('../dist/', import.meta.url);
-const { build } = createRequire(new URL('package.json', upstream))('esbuild');
+const { build, transform } = createRequire(new URL('package.json', upstream))('esbuild');
 const shared = {
   absWorkingDir: fileURLToPath(upstream),
   bundle: true,
@@ -46,16 +46,24 @@ const stylesheet = await build({
   outfile: 'styles.css',
 });
 
-async function applySourcePatch(output, parser, name) {
-  const baseline = await format(output.outputFiles[0].text, { parser });
+async function applySourcePatch(baseline, name) {
   const patch = await readFile(new URL(`../patches/${name}.patch`, import.meta.url), 'utf8');
   const result = applyPatch(baseline, patch);
   if (result === false) throw new Error(`The ${name} patch no longer matches the pinned source.`);
-  return format(result, { parser });
+  return result;
 }
 
-const main = await applySourcePatch(javascript, 'babel', 'calendar');
-const css = await applySourcePatch(stylesheet, 'css', 'styles');
+const javascriptSource = await format(javascript.outputFiles[0].text, { parser: 'babel' });
+const personalCalendar = await format(await applySourcePatch(javascriptSource, 'calendar'), { parser: 'babel' });
+const localCalendar = await applySourcePatch(personalCalendar, 'remove-sync');
+const { code } = await transform(localCalendar, { format: 'cjs', target: 'es2018', treeShaking: true });
+const removedSyncCode = /feishu-sync-tasks|settings\.tabs\.sync|syncManagerBridge|(?:accounts|open)\.feishu\.cn|graph\.microsoft\.com|apidata\.googleusercontent\.com|outlook\.office\.com|caldav\.icloud\.com/u;
+if (removedSyncCode.test(code)) {
+  throw new Error('A removed sync command, settings page, or connector is present in the release bundle.');
+}
+const main = await format(code, { parser: 'babel' });
+const stylesheetSource = await format(stylesheet.outputFiles[0].text, { parser: 'css' });
+const css = await format(await applySourcePatch(stylesheetSource, 'styles'), { parser: 'css' });
 await mkdir(dist, { recursive: true });
 await Promise.all([
   writeFile(new URL('main.js', dist), main),
