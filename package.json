@@ -1,0 +1,16 @@
+{
+  "name": "wunderland-calendar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm --prefix upstream test -- --runInBand && npm run build && node --check dist/main.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "diff": "8.0.4",
+    "prettier": "3.6.2"
+  }
+}
